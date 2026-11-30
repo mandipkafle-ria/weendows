@@ -166,9 +166,27 @@ export interface AppSettingsFile {
     height: number
   }
   onboardingCompleted: boolean
+  updates: {
+    check: boolean
+  }
 }
 
 export type SafeModeReason = 'flag' | 'crashes' | null
+
+export type UpdateStatus =
+  'disabled' | 'idle' | 'checking' | 'available' | 'downloading' | 'ready' | 'up-to-date' | 'error'
+
+export interface UpdateState {
+  status: UpdateStatus
+  version: string | null
+  releaseUrl: string | null
+  error: string | null
+  checkedAt: string | null
+  enabled: boolean
+  portable: boolean
+  canCheck: boolean
+  reason: string | null
+}
 
 export interface GeneralState {
   version: string
@@ -187,6 +205,7 @@ export interface GeneralState {
   safeModeReason: SafeModeReason
   failedStarts: number
   onboardingCompleted: boolean
+  updatesCheck: boolean
   dataFolder: string
 }
 

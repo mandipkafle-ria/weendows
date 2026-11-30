@@ -248,7 +248,7 @@ export class TaskbarService {
       alwaysOnTop: true,
       focusable: false,
       hasShadow: false,
-      title: 'HomeLayer Taskbar',
+      title: 'Weendows Taskbar',
       webPreferences: {
         preload: join(__dirname, '../preload/taskbar-preload.js'),
         sandbox: true,

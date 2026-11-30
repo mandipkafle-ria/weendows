@@ -1,6 +1,6 @@
 import type { AiManifest, WidgetLogEntry } from '../../shared/types'
 
-const GENERATOR_PROMPT = `You generate desktop widgets for the HomeLayer app on Windows. A widget is ONE self-contained HTML file with inline CSS and inline JavaScript. It runs in a sandboxed frame of WIDTH by HEIGHT CSS pixels on a transparent desktop. You may choose a better size and a minimum readable size in the manifest.
+const GENERATOR_PROMPT = `You generate desktop widgets for the Weendows app on Windows. A widget is ONE self-contained HTML file with inline CSS and inline JavaScript. It runs in a sandboxed frame of WIDTH by HEIGHT CSS pixels on a transparent desktop. You may choose a better size and a minimum readable size in the manifest.
 
 OUTPUT FORMAT (strict)
 Return exactly two tagged blocks and nothing else: no explanation and no markdown fences.

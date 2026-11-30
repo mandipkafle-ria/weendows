@@ -1,22 +1,59 @@
-appId: com.yourname.homelayer
-productName: HomeLayer
-# koffi 3.x loads its native addon from the @koromix/koffi-* optional package.
-# Both paths must stay outside the asar archive in packaged builds.
+appId: com.mandipkafle.weendows
+productName: Weendows
+copyright: Copyright (c) 2026 Mandip Kafle
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**
+  - package.json
+  - '!**/*.map'
+asar: true
+# koffi ships a native addon that cannot be loaded from inside app.asar.
 asarUnpack:
   - node_modules/koffi/**
   - node_modules/@koromix/koffi-*/**
-  - resources/cursors/**
-# The media backend is spawned from disk, so ship it as a plain resource.
 extraResources:
+  - from: resources/builtin-widgets
+    to: builtin-widgets
+  - from: resources/builtin-wallpapers
+    to: builtin-wallpapers
+  - from: resources/fonts
+    to: fonts
+  - from: resources/cursors
+    to: cursors
+  - from: resources/tray.png
+    to: tray.png
+  - from: resources/tray@2x.png
+    to: tray@2x.png
+  - from: src/widget-sdk
+    to: widget-sdk
+  - from: resources/THIRD_PARTY_LICENSES.txt
+    to: THIRD_PARTY_LICENSES.txt
+  # The media backend is spawned from disk, so it must not live inside app.asar.
   - from: node_modules/windows-media-sessions/bin/win-x64/windows-media-sessions-backend.exe
     to: media/windows-media-sessions-backend.exe
-files:
-  - '!node_modules/windows-media-sessions/bin/**'
 win:
-  target: [nsis, portable]
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
   icon: resources/icon.ico
+  requestedExecutionLevel: asInvoker
 nsis:
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false
+  include: build/installer.nsh
+  artifactName: Weendows-Setup-${version}.${ext}
+portable:
+  artifactName: Weendows-Portable-${version}.${ext}
+publish:
+  provider: github
+  owner: mandipkafle-ria
+  repo: weendows
 npmRebuild: false

@@ -57,7 +57,7 @@ export interface WallpaperServiceOptions {
   now?: () => number
   random?: () => number
   createId?: () => string
-  builtinsDir?: string  // resources/builtin-wallpapers/ for built-in wallpaper seed
+  builtinsDir?: string // resources/builtin-wallpapers/ for built-in wallpaper seed
 }
 
 function messageOf(error: unknown): string {
@@ -641,7 +641,7 @@ export class WallpaperService {
 
     this.notices?.add(
       'warning',
-      'Live wallpaper started without a static fallback image. A black desktop may appear if HomeLayer closes unexpectedly.'
+      'Live wallpaper started without a static fallback image. A black desktop may appear if Weendows closes unexpectedly.'
     )
   }
 

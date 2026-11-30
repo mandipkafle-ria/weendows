@@ -1,8 +1,8 @@
 import { app } from 'electron'
-import { join } from 'node:path'
 import type { MediaSession } from 'windows-media-sessions'
 import type { MediaSnapshot } from '../../shared/types'
 import log from './logger'
+import { resourcePath } from './resource-path'
 
 type Listener = (snapshot: MediaSnapshot | null) => void
 
@@ -48,8 +48,7 @@ export class MediaService {
     }
     this.started = true
     if (app.isPackaged) {
-      process.env['WINDOWS_MEDIA_SESSIONS_BACKEND'] = join(
-        process.resourcesPath,
+      process.env['WINDOWS_MEDIA_SESSIONS_BACKEND'] = resourcePath(
         'media',
         'windows-media-sessions-backend.exe'
       )

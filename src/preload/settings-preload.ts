@@ -1,9 +1,10 @@
-import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
+﻿import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
 import { IPC, type SettingsApi } from '../shared/ipc'
 import type {
   Notice,
   TaskbarState,
   ThemeChangedEvent,
+  UpdateState,
   WallpaperState,
   WidgetDisabledEvent
 } from '../shared/types'
@@ -35,6 +36,11 @@ const api: SettingsApi = {
   startNormally: () => ipcRenderer.invoke(IPC.settingsStartNormally),
   completeOnboarding: () => ipcRenderer.invoke(IPC.settingsCompleteOnboarding),
   getLicenses: () => ipcRenderer.invoke(IPC.settingsGetLicenses),
+  getUpdateState: () => ipcRenderer.invoke(IPC.updatesGetState),
+  checkForUpdates: () => ipcRenderer.invoke(IPC.updatesCheck),
+  downloadUpdate: () => ipcRenderer.invoke(IPC.updatesDownload),
+  installUpdate: () => ipcRenderer.invoke(IPC.updatesInstall),
+  setUpdateCheck: (enabled) => ipcRenderer.invoke(IPC.updatesSetCheck, enabled),
   getBuiltins: () => ipcRenderer.invoke(IPC.getBuiltins),
   getWidgets: () => ipcRenderer.invoke(IPC.getWidgets),
   getWidgetRuntime: () => ipcRenderer.invoke(IPC.getWidgetRuntime),
@@ -137,6 +143,11 @@ const api: SettingsApi = {
     const listener = (_event: IpcRendererEvent, theme: ThemeChangedEvent): void => callback(theme)
     ipcRenderer.on(IPC.settingsThemeChanged, listener)
     return () => ipcRenderer.removeListener(IPC.settingsThemeChanged, listener)
+  },
+  onUpdateChanged: (callback) => {
+    const listener = (_event: IpcRendererEvent, state: UpdateState): void => callback(state)
+    ipcRenderer.on(IPC.updatesChanged, listener)
+    return () => ipcRenderer.removeListener(IPC.updatesChanged, listener)
   }
 }
 

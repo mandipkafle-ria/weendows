@@ -554,7 +554,7 @@ function finish(code: number): void {
 async function run(): Promise<void> {
   mkdirSync(OUT_DIR, { recursive: true })
   writeFileSync(LOG_PATH, '')
-  logLine('HomeLayer Phase 6B wallpaper spike')
+  logLine('Weendows Phase 6B wallpaper spike')
   logLine(`Windows build: ${release()} (${process.arch})`)
   logLine(`Electron: ${process.versions.electron}`)
   logLine(`Log: ${LOG_PATH}`)
@@ -604,7 +604,7 @@ async function run(): Promise<void> {
     body{display:grid;place-items:center;font-family:Segoe UI,sans-serif;color:#fff;}
     .label{padding:18px 22px;border-radius:12px;background:rgba(0,0,0,.55);font-size:18px;}
     small{display:block;margin-top:6px;font-size:13px;opacity:.8;}
-  </style></head><body><div class="label">HomeLayer Phase 6B spike<small>Check the desktop, then wait for the timer.</small></div></body></html>`
+  </style></head><body><div class="label">Weendows Phase 6B spike<small>Check the desktop, then wait for the timer.</small></div></body></html>`
   await win.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`)
   logLine(`Window loaded: ${win.id}`)
 

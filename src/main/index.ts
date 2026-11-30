@@ -46,10 +46,12 @@ import { MediaService } from './services/media-service'
 import { MetricsLogger } from './services/metrics-logger'
 import { NetProxy } from './services/net-proxy'
 import { NoticeService } from './services/notices'
+import { resourcePath } from './services/resource-path'
 import { StartupService } from './services/startup'
 import { JsonStore } from './services/store'
 import { SystemStatsSampler } from './services/system-stats'
 import { TaskbarService } from './services/taskbar'
+import { UpdaterService } from './services/updater'
 import { defaultWallpaperFile, WallpaperService } from './services/wallpaper-service'
 import { WallpaperLiveService } from './services/wallpaper-live'
 import { WallpaperThumbnails } from './services/wallpaper-thumbnails'
@@ -89,9 +91,11 @@ let systemCursor: SystemCursorService | null = null
 let startup: StartupService | null = null
 let hotkeys: HotkeyService | null = null
 let metricsLogger: MetricsLogger | null = null
+let updater: UpdaterService | null = null
 let effectiveSafe = flags.safe
 let safeModeReason: SafeModeReason = flags.safe ? 'flag' : null
 let shuttingDown = false
+let quitPreparation: Promise<void> | null = null
 
 registerWidgetScheme()
 
@@ -117,16 +121,16 @@ if (!hasLock) {
     hotkeys?.stop()
   })
 
-  app.on('before-quit', (event) => {
-    if (shuttingDown) {
-      return
+  const prepareToQuit = (): Promise<void> => {
+    if (quitPreparation) {
+      return quitPreparation
     }
     shuttingDown = true
-    event.preventDefault()
 
     tray?.destroy()
     tray = null
     hotkeys?.stop()
+    updater?.stop()
     metricsLogger?.stop()
     startup?.stop()
     systemStats?.stop()
@@ -148,20 +152,28 @@ if (!hasLock) {
       log.warn('Could not restore the Windows cursor', error)
     }
 
-    const flush = Promise.all([
+    quitPreparation = Promise.all([
       widgetService ? widgetService.flush() : Promise.resolve(),
       appGrid ? appGrid.flush() : Promise.resolve(),
       wallpaper ? wallpaper.flush() : Promise.resolve(),
       appSettings ? appSettings.flush() : Promise.resolve(),
       taskbarService ? taskbarService.flush() : Promise.resolve()
     ])
-    void flush
+      .then(() => undefined)
       .catch((error: unknown) => {
         log.error('Failed to flush layout', error)
       })
-      .finally(() => {
-        app.quit()
-      })
+    return quitPreparation
+  }
+
+  app.on('before-quit', (event) => {
+    if (shuttingDown) {
+      return
+    }
+    event.preventDefault()
+    void prepareToQuit().finally(() => {
+      app.quit()
+    })
   })
 
   app
@@ -191,15 +203,25 @@ if (!hasLock) {
       const settingsService = new AppSettingsService(join(userDataDir, 'settings.json'))
       appSettings = settingsService
       await settingsService.load()
+
+      const updaterService = new UpdaterService({
+        enabled: () => settingsService.get().updates.check,
+        onState: (state) => {
+          const settings = getSettingsWindow()
+          if (settings && !settings.isDestroyed()) {
+            settings.webContents.send(IPC.updatesChanged, state)
+          }
+        }
+      })
+      updater = updaterService
+
       configureSettingsWindowSize(
         () => settingsService.get().window,
         (width, height) => settingsService.setWindowSize(width, height)
       )
 
       const cursorService = new SystemCursorService({
-        cursorDir: app.isPackaged
-          ? join(process.resourcesPath, 'app.asar.unpacked', 'resources', 'cursors')
-          : join(app.getAppPath(), 'resources', 'cursors')
+        cursorDir: resourcePath('cursors')
       })
       systemCursor = cursorService
       try {
@@ -225,7 +247,7 @@ if (!hasLock) {
       const notices = new NoticeService()
       const widgetsDir = join(userDataDir, 'widgets')
       const wallpapersDir = join(userDataDir, 'wallpapers')
-      const builtinsDir = join(app.getAppPath(), 'resources', 'builtin-widgets')
+      const builtinsDir = resourcePath('builtin-widgets')
       const aiConfig = new AiConfigService(join(userDataDir, 'ai-settings.json'))
       const secrets = new SecretsService(join(userDataDir, 'secrets.json'))
       await Promise.all([aiConfig.load(), secrets.load()])
@@ -296,7 +318,7 @@ if (!hasLock) {
         thumbnails: new WallpaperThumbnails(join(wallpapersDir, 'thumbs')),
         notices,
         safe: effectiveSafe,
-        builtinsDir: join(app.getAppPath(), 'resources', 'builtin-wallpapers')
+        builtinsDir: resourcePath('builtin-wallpapers')
       })
       wallpaper = wallpaperService
       await wallpaperService.load()
@@ -415,7 +437,7 @@ if (!hasLock) {
         storage: new WidgetStorageService(widgetsDir),
         stats,
         media,
-        net: new NetProxy(`HomeLayer/${app.getVersion()}`),
+        net: new NetProxy(`Weendows/${app.getVersion()}`),
         launcher,
         appScanner: scanner,
         appGrid: grid,
@@ -455,6 +477,8 @@ if (!hasLock) {
         scanner,
         appGrid: grid,
         taskbar: taskbarService,
+        updater: updaterService,
+        beforeQuit: prepareToQuit,
         safeMode: effectiveSafe,
         safeModeReason
       })
@@ -466,8 +490,8 @@ if (!hasLock) {
         {
           widgetsDir,
           builtinsDir,
-          sdkDir: join(app.getAppPath(), 'src', 'widget-sdk'),
-          fontsDir: join(app.getAppPath(), 'resources', 'fonts'),
+          sdkDir: resourcePath('widget-sdk'),
+          fontsDir: resourcePath('fonts'),
           wallpapersDir
         },
         {
@@ -604,6 +628,7 @@ if (!hasLock) {
 
       metricsLogger = new MetricsLogger()
       metricsLogger.start()
+      updaterService.start()
 
       await wallpaperService.start()
       layoutService.start()

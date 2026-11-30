@@ -23,7 +23,7 @@ const PALETTE: SwatchDef[] = [
   // Vibrant / Primary / Neon
   { hex: '#ef4444', name: 'Ruby Red', category: 'vibrant' },
   { hex: '#f97316', name: 'Sunset Orange', category: 'vibrant' },
-  { hex: '#ff7a45', name: 'HomeLayer Ember', category: 'vibrant' },
+  { hex: '#ff7a45', name: 'Weendows Ember', category: 'vibrant' },
   { hex: '#f59e0b', name: 'Amber Gold', category: 'vibrant' },
   { hex: '#eab308', name: 'Cyber Yellow', category: 'vibrant' },
   { hex: '#84cc16', name: 'Neon Lime', category: 'vibrant' },

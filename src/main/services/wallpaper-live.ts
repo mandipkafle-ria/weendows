@@ -365,7 +365,7 @@ export class WallpaperLiveService {
         this.failureNotified = true
         this.notices?.add(
           'warning',
-          'The live wallpaper could not attach to the desktop. The static fallback remains active while HomeLayer retries.'
+          'The live wallpaper could not attach to the desktop. The static fallback remains active while Weendows retries.'
         )
       }
       if (!win.isDestroyed()) {

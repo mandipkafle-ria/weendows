@@ -32,7 +32,21 @@ export const DEFAULT_APP_SETTINGS: AppSettingsFile = {
     width: SETTINGS_WINDOW_WIDTH,
     height: SETTINGS_WINDOW_HEIGHT
   },
-  onboardingCompleted: false
+  onboardingCompleted: false,
+  updates: {
+    check: true
+  }
+}
+
+function migrateSettings(raw: unknown): unknown {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return raw
+  }
+  const record = raw as Record<string, unknown>
+  if (record['updates'] && typeof record['updates'] === 'object') {
+    return raw
+  }
+  return { ...record, updates: { check: true } }
 }
 
 export function cursorConfigFromSettings(settings: AppSettingsFile): CursorConfig {
@@ -55,6 +69,7 @@ export class AppSettingsService {
       file,
       schema: appSettingsSchema,
       defaults: () => structuredClone(DEFAULT_APP_SETTINGS),
+      migrate: migrateSettings,
       debounceMs: 500,
       onCorrupt: (error, backupPath) => {
         log.warn('settings.json was unreadable; defaults were restored', {
@@ -116,6 +131,13 @@ export class AppSettingsService {
       if (patch.clickAnimation !== undefined) {
         data.cursorClickAnimation = patch.clickAnimation as CursorClickAnimation
       }
+    })
+    return this.get()
+  }
+
+  async setUpdatesCheck(enabled: boolean): Promise<AppSettingsFile> {
+    this.store.update((data) => {
+      data.updates.check = enabled
     })
     return this.get()
   }

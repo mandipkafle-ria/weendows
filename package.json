@@ -1,11 +1,19 @@
 {
-  "name": "homelayer",
-  "productName": "HomeLayer",
+  "name": "weendows",
+  "productName": "Weendows",
   "version": "1.0.0",
-  "description": "A customizable Windows desktop layer for widgets and wallpapers.",
+  "description": "A local-first Windows desktop layer for widgets, app bundles and wallpapers.",
   "license": "MIT",
   "main": "./out/main/index.js",
-  "author": "HomeLayer contributors",
+  "author": "Mandip Kafle",
+  "homepage": "https://github.com/mandipkafle-ria/weendows",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mandipkafle-ria/weendows.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mandipkafle-ria/weendows/issues"
+  },
   "scripts": {
     "format": "prettier --write .",
     "lint": "eslint --cache .",
@@ -13,23 +21,26 @@
     "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
     "typecheck": "npm run typecheck:node && npm run typecheck:web",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "start": "electron-vite preview",
     "dev": "electron-vite dev",
     "build": "npm run typecheck && electron-vite build",
-    "dist": "npm run build && electron-builder --win",
+    "dist": "npm run licenses && npm run build && electron-builder --win",
+    "dist:dir": "npm run licenses && npm run build && electron-builder --win --dir",
     "postinstall": "install-electron && electron-builder install-app-deps",
-    "build:unpack": "npm run build && electron-builder --dir",
     "run:widget": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-widget.ps1",
     "licenses": "node scripts/collect-licenses.mjs",
-    "stop:widget": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Get-Process HomeLayer -ErrorAction SilentlyContinue | Stop-Process -Force\"",
+    "release:check": "node scripts/release.mjs --check",
+    "stop:widget": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Get-Process Weendows -ErrorAction SilentlyContinue | Stop-Process -Force\"",
     "phase1": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/phase-1-manual-test.ps1 -Strategy auto -WidgetCount 1",
     "spike:wallpaper": "tsc scripts/spike-wallpaper.ts --outDir out/spike --rootDir scripts --module commonjs --target ES2022 --moduleResolution node --esModuleInterop --skipLibCheck --strict --noUncheckedIndexedAccess && electron out/spike/spike-wallpaper.js",
-    "build:win": "npm run build && electron-builder --win",
+    "build:win": "npm run dist",
     "build:mac": "electron-vite build && electron-builder --mac",
     "build:linux": "electron-vite build && electron-builder --linux"
   },
   "dependencies": {
     "electron-log": "^5.4.4",
+    "electron-updater": "^6.6.2",
     "koffi": "^3.3.3",
     "windows-media-sessions": "^1.0.3",
     "zod": "^4.6.7"

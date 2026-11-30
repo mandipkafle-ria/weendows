@@ -39,7 +39,7 @@ async function recentLogFiles(logsDir: string): Promise<string[]> {
 
 function versionsText(): string {
   return [
-    `HomeLayer: ${app.getVersion()}`,
+    `Weendows: ${app.getVersion()}`,
     `Windows: ${os.release()} (${os.version()})`,
     `Electron: ${process.versions.electron ?? 'unknown'}`,
     `Chromium: ${process.versions.chrome ?? 'unknown'}`,
@@ -49,7 +49,7 @@ function versionsText(): string {
 }
 
 export async function exportDiagnostics(): Promise<DiagnosticsExport> {
-  const folder = join(app.getPath('userData'), 'diagnostics', `homelayer-${timestamp()}`)
+  const folder = join(app.getPath('userData'), 'diagnostics', `weendows-${timestamp()}`)
   await mkdir(folder, { recursive: true })
 
   const copied: string[] = []

@@ -67,7 +67,12 @@ export const appSettingsSchema = z
     cursorClickAnimation: cursorClickAnimationSchema.default('ripple'),
     hotkey: acceleratorSchema,
     window: windowSizeSchema,
-    onboardingCompleted: z.boolean()
+    onboardingCompleted: z.boolean(),
+    updates: z
+      .object({
+        check: z.boolean()
+      })
+      .default({ check: true })
   })
   .passthrough()
 export const startupFileSchema = z

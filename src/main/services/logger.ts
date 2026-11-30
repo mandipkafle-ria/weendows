@@ -24,7 +24,7 @@ export function initLogger(): void {
 }
 
 export function logStartup(flags: AppFlags): void {
-  log.info(`HomeLayer ${app.getVersion()} starting`)
+  log.info(`Weendows ${app.getVersion()} starting`)
   log.info(`Windows ${os.release()}`)
   log.info(
     `Electron ${process.versions.electron ?? 'unknown'} | Chromium ${process.versions.chrome ?? 'unknown'} | Node ${process.versions.node}`

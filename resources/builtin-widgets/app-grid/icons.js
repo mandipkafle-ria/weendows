@@ -1,5 +1,5 @@
 /*
- * HomeLayer app icon kit.
+ * Weendows app icon kit.
  *
  * App icons on Windows are extracted by the main process and cached as PNGs, so
  * most tiles show the real application icon. This file only covers the cases

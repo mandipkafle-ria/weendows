@@ -7,7 +7,7 @@ export function injectAppearance(html: string, appearance: WidgetAppearance): st
   if (!hasCustomAppearance(appearance)) {
     return html
   }
-  const style = `<style data-homelayer-appearance>${appearanceCss(appearance)}</style>`
+  const style = `<style data-weendows-appearance>${appearanceCss(appearance)}</style>`
   if (/<\/head>/i.test(html)) {
     return html.replace(/<\/head>/i, (match) => style + match)
   }

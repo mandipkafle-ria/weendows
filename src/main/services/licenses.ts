@@ -1,18 +1,12 @@
-import { app } from 'electron'
 import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
 import log from './logger'
-
-const LICENSE_CANDIDATES = ['resources/THIRD_PARTY_LICENSES.txt', 'THIRD_PARTY_LICENSES.txt']
+import { resourcePath } from './resource-path'
 
 export async function readLicenses(): Promise<string> {
-  for (const candidate of LICENSE_CANDIDATES) {
-    try {
-      return await readFile(join(app.getAppPath(), candidate), 'utf8')
-    } catch {
-      // Try the next location.
-    }
+  try {
+    return await readFile(resourcePath('THIRD_PARTY_LICENSES.txt'), 'utf8')
+  } catch (error) {
+    log.warn('Third-party license file was not found', error)
+    return 'License information is not available in this build.'
   }
-  log.warn('Third-party license file was not found')
-  return 'License information is not available in this build.'
 }

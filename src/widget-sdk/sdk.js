@@ -66,7 +66,7 @@
       return
     }
     var css = typeof event.data.css === 'string' ? event.data.css : ''
-    var style = document.querySelector('style[data-homelayer-appearance]')
+    var style = document.querySelector('style[data-weendows-appearance]')
     if (!css) {
       if (style && style.parentNode) {
         style.parentNode.removeChild(style)
@@ -75,7 +75,7 @@
     }
     if (!style) {
       style = document.createElement('style')
-      style.setAttribute('data-homelayer-appearance', '')
+      style.setAttribute('data-weendows-appearance', '')
       document.head.appendChild(style)
     }
     style.textContent = css

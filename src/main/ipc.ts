@@ -11,6 +11,7 @@ import { readFile } from 'node:fs/promises'
 import { extname } from 'node:path'
 import { z } from 'zod'
 import { resolveTheme, resolveWidgetAppearance } from '../shared/appearance'
+import { APP_NAME } from '../shared/constants'
 import { BUILTIN_WIDGETS } from '../shared/builtins'
 import { IPC, type AppInfo, type NativeCheckResult } from '../shared/ipc'
 import {
@@ -66,6 +67,7 @@ import { readLicenses } from './services/licenses'
 import type { NoticeService } from './services/notices'
 import type { StartupService } from './services/startup'
 import type { TaskbarService } from './services/taskbar'
+import type { UpdaterService } from './services/updater'
 import type { WallpaperService } from './services/wallpaper-service'
 import type { WidgetApiService } from './services/widget-api'
 import type { WidgetService } from './services/widget-service'
@@ -90,6 +92,8 @@ export interface IpcServices {
   scanner: AppScanner
   appGrid: AppGridService
   taskbar: TaskbarService
+  updater: UpdaterService
+  beforeQuit: () => Promise<void>
   safeMode: boolean
   safeModeReason: SafeModeReason
 }
@@ -113,6 +117,7 @@ function generalState(services: IpcServices): GeneralState {
     safeModeReason: services.safeModeReason,
     failedStarts: services.startup.snapshot().failedStarts,
     onboardingCompleted: settings.onboardingCompleted,
+    updatesCheck: settings.updates.check,
     dataFolder: app.getPath('userData')
   }
 }
@@ -229,7 +234,7 @@ export function registerIpcHandlers(services: IpcServices): void {
     const settings = services.appSettings.get()
     if (settings.cursorSystemWide) {
       if (!(SYSTEM_CURSOR_STYLES as readonly string[]).includes(cursorStyle)) {
-        throw new Error('This cursor style is available inside HomeLayer only.')
+        throw new Error('This cursor style is available inside Weendows only.')
       }
       services.systemCursor.apply(cursorStyle)
       if (cursorStyle === 'system') {
@@ -253,7 +258,7 @@ export function registerIpcHandlers(services: IpcServices): void {
         nextStyle === 'system' ||
         !(SYSTEM_CURSOR_STYLES as readonly string[]).includes(nextStyle)
       ) {
-        throw new Error('This cursor style is available inside HomeLayer only.')
+        throw new Error('This cursor style is available inside Weendows only.')
       }
       services.systemCursor.apply(nextStyle)
     } else if (settings.cursorSystemWide) {
@@ -390,7 +395,7 @@ export function registerIpcHandlers(services: IpcServices): void {
     if (!app.isPackaged) {
       throw new Error('Start with Windows is only available in an installed build.')
     }
-    app.setLoginItemSettings({ openAtLogin: enabled, args: ['--hidden'] })
+    app.setLoginItemSettings({ openAtLogin: enabled, args: ['--hidden'], name: APP_NAME })
     return generalState(services)
   })
 
@@ -436,6 +441,38 @@ export function registerIpcHandlers(services: IpcServices): void {
     assertSettingsSender(event)
     assertNoArgs(args)
     return readLicenses()
+  })
+
+  ipcMain.handle(IPC.updatesGetState, (event, ...args) => {
+    assertSettingsSender(event)
+    assertNoArgs(args)
+    return services.updater.getState()
+  })
+
+  ipcMain.handle(IPC.updatesCheck, async (event, ...args) => {
+    assertSettingsSender(event)
+    assertNoArgs(args)
+    return services.updater.checkNow()
+  })
+
+  ipcMain.handle(IPC.updatesDownload, async (event, ...args) => {
+    assertSettingsSender(event)
+    assertNoArgs(args)
+    return services.updater.download()
+  })
+
+  ipcMain.handle(IPC.updatesInstall, async (event, ...args) => {
+    assertSettingsSender(event)
+    assertNoArgs(args)
+    await services.updater.install(services.beforeQuit)
+  })
+
+  ipcMain.handle(IPC.updatesSetCheck, async (event, ...args) => {
+    assertSettingsSender(event)
+    const enabled = z.boolean().parse(args[0])
+    await services.appSettings.setUpdatesCheck(enabled)
+    services.updater.syncEnabled(enabled)
+    return generalState(services)
   })
 
   ipcMain.handle(IPC.getBuiltins, (event, ...args) => {

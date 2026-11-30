@@ -3,14 +3,14 @@ param(
   [string]$Strategy = 'auto',
   [ValidateSet(1, 3, 5)]
   [int]$WidgetCount = 1,
-  [string]$Exe = (Join-Path $PSScriptRoot '..\dist\win-unpacked\HomeLayer.exe'),
+  [string]$Exe = (Join-Path $PSScriptRoot '..\dist\win-unpacked\Weendows.exe'),
   [string]$Scale = '',
   [switch]$RestartExplorer
 )
 
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$logPath = Join-Path $env:APPDATA 'HomeLayer\logs\main.log'
+$logPath = Join-Path $env:APPDATA 'Weendows\logs\main.log'
 $results = New-Object System.Collections.ArrayList
 
 function Ask-Check {
@@ -48,8 +48,8 @@ function Ask-Observation {
   [void]$results.Add([pscustomobject]@{ Name = $Name; Result = 'OBSERVED'; Note = $note })
 }
 
-function Stop-HomeLayer {
-  Get-Process HomeLayer -ErrorAction SilentlyContinue | Stop-Process -Force
+function Stop-Weendows {
+  Get-Process Weendows -ErrorAction SilentlyContinue | Stop-Process -Force
   Start-Sleep -Seconds 1
 }
 
@@ -70,13 +70,13 @@ if (-not (Test-Path -LiteralPath $Exe)) {
   throw "Executable not found: $Exe. Run npm run build:unpack first, or pass -Exe."
 }
 
-$existing = Get-Process HomeLayer -ErrorAction SilentlyContinue
+$existing = Get-Process Weendows -ErrorAction SilentlyContinue
 if ($existing) {
-  $stopExisting = (Read-Host 'HomeLayer is already running. Stop it? [y/n]').Trim().ToLowerInvariant()
+  $stopExisting = (Read-Host 'Weendows is already running. Stop it? [y/n]').Trim().ToLowerInvariant()
   if ($stopExisting -ne 'y') {
-    throw 'Stop the existing HomeLayer process before running this test.'
+    throw 'Stop the existing Weendows process before running this test.'
   }
-  Stop-HomeLayer
+  Stop-Weendows
 }
 
 Write-Host ''
@@ -107,7 +107,7 @@ if (-not $started) {
   if (Test-Path -LiteralPath $logPath) {
     Get-Content -LiteralPath $logPath -Tail 40
   }
-  Stop-HomeLayer
+  Stop-Weendows
   throw 'The app did not report Widget windows created.'
 }
 
@@ -179,6 +179,6 @@ Set-Content -LiteralPath $outFile -Value $lines -Encoding UTF8
 Write-Host ''
 Write-Host "Results written to $outFile"
 
-Stop-HomeLayer
+Stop-Weendows
 if ($null -eq $oldStrategy) { Remove-Item Env:HL_PIN_STRATEGY -ErrorAction SilentlyContinue } else { $env:HL_PIN_STRATEGY = $oldStrategy }
 if ($null -eq $oldCount) { Remove-Item Env:HL_WIDGET_COUNT -ErrorAction SilentlyContinue } else { $env:HL_WIDGET_COUNT = $oldCount }

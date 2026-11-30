@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HomeLayer extras kit — shared helpers for the extras widget pack.
+   Weendows extras kit — shared helpers for the extras widget pack.
    Exposes window.HLW. Safe inside the sandboxed widget frame: storage uses
    the widget SDK when available and a guarded localStorage fallback otherwise.
    ========================================================================== */

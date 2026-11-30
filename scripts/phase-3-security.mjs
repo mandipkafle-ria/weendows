@@ -5,7 +5,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 const repo = process.cwd()
-const userData = join(process.env.APPDATA ?? '', 'HomeLayer')
+const userData = join(process.env.APPDATA ?? '', 'Weendows')
 const widgetsDir = join(userData, 'widgets')
 const probeId = 'security-probe'
 const livenessProbeId = 'security-liveness-probe'
@@ -231,7 +231,7 @@ try {
   await writeFile(layoutPath, JSON.stringify(layout, null, 2))
   layoutModified = true
 
-  const executablePath = process.env.HOMELAYER_EXE
+  const executablePath = process.env.WEENDOWS_EXE
   app = await electron.launch(
     executablePath
       ? { executablePath, args: [], cwd: repo, timeout: 60000 }
@@ -534,7 +534,7 @@ try {
     const win = new BrowserWindow({
       show: false,
       webPreferences: {
-        partition: 'homelayer-widget',
+        partition: 'weendows-widget',
         sandbox: true,
         contextIsolation: true
       }

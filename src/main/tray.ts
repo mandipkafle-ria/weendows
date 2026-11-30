@@ -8,8 +8,7 @@ import {
 import { readFileSync } from 'node:fs'
 import { APP_NAME } from '../shared/constants'
 import { t } from './i18n'
-import trayIcon16 from '../../resources/tray.png?asset'
-import trayIcon32 from '../../resources/tray@2x.png?asset'
+import { resourcePath } from './services/resource-path'
 
 export interface TrayWidgetOption {
   type: string
@@ -40,8 +39,8 @@ function toDataUrl(path: string): string {
 
 function createTrayImage(): NativeImage {
   const image = nativeImage.createEmpty()
-  image.addRepresentation({ scaleFactor: 1, dataURL: toDataUrl(trayIcon16) })
-  image.addRepresentation({ scaleFactor: 2, dataURL: toDataUrl(trayIcon32) })
+  image.addRepresentation({ scaleFactor: 1, dataURL: toDataUrl(resourcePath('tray.png')) })
+  image.addRepresentation({ scaleFactor: 2, dataURL: toDataUrl(resourcePath('tray@2x.png')) })
   return image
 }
 

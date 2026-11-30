@@ -1,4 +1,4 @@
-import { app, BrowserWindow, screen, type WebContents } from 'electron'
+import { BrowserWindow, screen, type WebContents } from 'electron'
 import { join } from 'node:path'
 import {
   BUNDLE_POPOVER_CLOSE_GRACE_MS,
@@ -12,6 +12,7 @@ import type { BundlePopoverResult, BundlePopoverState } from '../../shared/types
 import { t } from '../i18n'
 import type { AppGridService } from '../services/app-grid-service'
 import type { AppLauncher } from '../services/app-launcher'
+import { resourcePath } from '../services/resource-path'
 import { WidgetApiError } from '../services/widget-api-error'
 import log from '../services/logger'
 
@@ -186,10 +187,7 @@ export class BundlePopoverService {
       if (options.rect.variant) {
         query['variant'] = options.rect.variant
       }
-      await win.loadFile(
-        join(app.getAppPath(), 'resources', 'builtin-widgets', 'app-grid', 'popover.html'),
-        { query }
-      )
+      await win.loadFile(resourcePath('builtin-widgets', 'app-grid', 'popover.html'), { query })
     } catch (error) {
       log.error('Could not load bundle popover', error)
       this.close()

@@ -156,8 +156,8 @@ export default function App(): JSX.Element {
         <button
           type="button"
           className="tb-start"
-          title="HomeLayer settings"
-          aria-label="Open HomeLayer settings"
+          title="Weendows settings"
+          aria-label="Open Weendows settings"
           onClick={() => window.taskbarApi.openSettings()}
         >
           <span className="tb-mark" aria-hidden="true" />
@@ -166,7 +166,7 @@ export default function App(): JSX.Element {
 
       <div className="tb-items">
         {settings.items.length === 0 ? (
-          <span className="tb-empty">Pin apps in HomeLayer settings</span>
+          <span className="tb-empty">Pin apps in Weendows settings</span>
         ) : (
           settings.items.map((item) => (
             <TaskbarButton

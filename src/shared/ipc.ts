@@ -24,6 +24,7 @@ import type {
   TaskbarState,
   ThemeChangedEvent,
   ThemeSource,
+  UpdateState,
   WidgetEvent,
   WallpaperFit,
   WallpaperHostEvent,
@@ -67,6 +68,12 @@ export const IPC = {
   settingsCompleteOnboarding: 'settings:complete-onboarding',
   settingsGetLicenses: 'settings:get-licenses',
   settingsThemeChanged: 'settings:theme-changed',
+  updatesGetState: 'updates:get-state',
+  updatesCheck: 'updates:check',
+  updatesDownload: 'updates:download',
+  updatesInstall: 'updates:install',
+  updatesSetCheck: 'updates:set-check',
+  updatesChanged: 'updates:changed',
   getBuiltins: 'widgets:get-builtins',
   getWidgets: 'widgets:get-all',
   getWidgetRuntime: 'widgets:get-runtime',
@@ -234,6 +241,12 @@ export interface SettingsApi {
   startNormally: () => Promise<void>
   completeOnboarding: () => Promise<GeneralState>
   getLicenses: () => Promise<string>
+  getUpdateState: () => Promise<UpdateState>
+  checkForUpdates: () => Promise<UpdateState>
+  downloadUpdate: () => Promise<UpdateState>
+  installUpdate: () => Promise<void>
+  setUpdateCheck: (enabled: boolean) => Promise<GeneralState>
+  onUpdateChanged: (callback: (state: UpdateState) => void) => () => void
   getBuiltins: () => Promise<BuiltinWidget[]>
   getWidgets: () => Promise<WidgetSummary[]>
   getWidgetRuntime: () => Promise<WidgetRuntimeInfo[]>

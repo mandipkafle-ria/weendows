@@ -1,5 +1,5 @@
-export const APP_ID = 'com.yourname.homelayer'
-export const APP_NAME = 'HomeLayer'
+export const APP_ID = 'com.mandipkafle.weendows'
+export const APP_NAME = 'Weendows'
 export const SETTINGS_WINDOW_WIDTH = 880
 export const SETTINGS_WINDOW_HEIGHT = 620
 
@@ -21,7 +21,7 @@ export const WIDGET_DRAG_WATCHDOG_MS = 30000
 export const WIDGET_CASCADE_OFFSET_DIP = 24
 export const EDIT_MODE_HOTKEY = 'Control+Alt+E'
 
-export const WIDGET_SESSION_PARTITION = 'homelayer-widget'
+export const WIDGET_SESSION_PARTITION = 'weendows-widget'
 
 export const WIDGET_API_METHOD_MAX = 64
 export const WIDGET_API_PARAMS_MAX_BYTES = 64 * 1024

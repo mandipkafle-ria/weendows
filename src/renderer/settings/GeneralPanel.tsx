@@ -1,6 +1,6 @@
 import { useEffect, useState, type JSX } from 'react'
 import { acceleratorFromKeyEvent, acceleratorLabel } from '../../shared/hotkeys'
-import type { AccentColor, GeneralState, ThemeSource } from '../../shared/types'
+import type { AccentColor, GeneralState, ThemeSource, UpdateState } from '../../shared/types'
 import { ACCENT_COLORS } from '../../shared/types'
 import { t } from '../i18n'
 import CursorGallery from './CursorGallery'
@@ -69,6 +69,22 @@ export default function GeneralPanel({
 }: GeneralPanelProps): JSX.Element {
   const [recording, setRecording] = useState(false)
   const [pending, setPending] = useState<string | null>(null)
+  const [updateState, setUpdateState] = useState<UpdateState | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    void window.api
+      .getUpdateState()
+      .then((state) => {
+        if (!cancelled) {
+          setUpdateState(state)
+        }
+      })
+      .catch(() => undefined)
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   useEffect(() => {
     if (!recording) {
@@ -141,6 +157,39 @@ export default function GeneralPanel({
     }
   }
 
+  const setUpdateCheck = async (enabled: boolean): Promise<void> => {
+    setPending('updates')
+    try {
+      onGeneral(await window.api.setUpdateCheck(enabled))
+      setUpdateState(await window.api.getUpdateState())
+    } catch (error) {
+      toast(errorMessage(error), 'error')
+    } finally {
+      setPending(null)
+    }
+  }
+
+  const checkForUpdates = async (): Promise<void> => {
+    setPending('update-check')
+    try {
+      const state = await window.api.checkForUpdates()
+      setUpdateState(state)
+      if (state.status === 'available') {
+        toast(t('general.updateAvailable', { version: state.version ?? '' }), 'success')
+      } else if (state.status === 'up-to-date') {
+        toast(t('general.updateUpToDate'), 'success')
+      } else if (state.status === 'disabled') {
+        toast(state.reason ?? t('general.updatesDisabled'), 'info')
+      } else if (state.status === 'error') {
+        toast(state.error ?? t('general.updateCheckFailed'), 'error')
+      }
+    } catch (error) {
+      toast(errorMessage(error), 'error')
+    } finally {
+      setPending(null)
+    }
+  }
+
   const resetLayout = async (): Promise<void> => {
     if (!window.confirm(t('general.resetConfirm'))) {
       toast(t('general.resetCancel'))
@@ -206,6 +255,54 @@ export default function GeneralPanel({
             />
             <span aria-hidden="true" />
           </label>
+        </div>
+      </section>
+
+      <section className="panel panel-wide">
+        <div className="panel-copy">
+          <h2>{t('general.updatesTitle')}</h2>
+          <p>{t('general.updatesBody')}</p>
+        </div>
+        <div className="setting-row">
+          <div>
+            <strong>{t('general.updatesCheck')}</strong>
+            <span>{t('general.updatesCheckHint')}</span>
+          </div>
+          <label className="switch">
+            <input
+              type="checkbox"
+              role="switch"
+              checked={general.updatesCheck}
+              disabled={pending !== null}
+              onChange={(event) => void setUpdateCheck(event.target.checked)}
+            />
+            <span aria-hidden="true" />
+          </label>
+        </div>
+        <div className="setting-row setting-row-compact">
+          <div>
+            <strong>{t('general.updatesNow')}</strong>
+            <span>
+              {updateState?.status === 'available'
+                ? t('general.updateAvailable', { version: updateState.version ?? '' })
+                : updateState?.status === 'ready'
+                  ? t('general.updateReady', { version: updateState.version ?? '' })
+                  : updateState?.status === 'up-to-date'
+                    ? t('general.updateUpToDate')
+                    : updateState?.status === 'disabled'
+                      ? (updateState.reason ?? t('general.updatesDisabled'))
+                      : updateState?.status === 'error'
+                        ? (updateState.error ?? t('general.updateCheckFailed'))
+                        : t('general.updatesHint')}
+            </span>
+          </div>
+          <button
+            type="button"
+            disabled={pending !== null || !general.updatesCheck || updateState?.canCheck === false}
+            onClick={() => void checkForUpdates()}
+          >
+            {pending === 'update-check' ? t('common.checking') : t('general.updatesNow')}
+          </button>
         </div>
       </section>
 

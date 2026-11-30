@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HomeLayer Design System — Design Tokens & Widget Kit
+   Weendows Design System — Design Tokens & Widget Kit
    Themes: sky | forest | glass | midnight | sakura | mono | ember
    Modes : dark | light
    ========================================================================== */
@@ -19,7 +19,7 @@
   --ok: #5fd68a;  --warn: #ffc857;  --bad: #ff6b6b;
   --term: #4dff88;      /* terminal phosphor */
 
-  /* Legacy HomeLayer aliases */
+  /* Legacy Weendows aliases */
   --font-ui: var(--font-sans);
   --ink: var(--text);
   --line: var(--border);
