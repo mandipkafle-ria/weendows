@@ -51,11 +51,12 @@ import type {
   SafeModeReason,
   WidgetAppearance
 } from '../shared/types'
-import { SYSTEM_CURSOR_STYLES } from '../shared/types'
+import { SYSTEM_CURSOR_STYLES, type AppSettingsFile } from '../shared/types'
 import { t } from './i18n'
 import { getEditMode, setEditMode } from './services/edit-mode'
 import { runNativeSmokeTest } from './native/win32'
 import type { SystemCursorService } from './native/system-cursor'
+import type { CursorAppearance } from './native/cursor-raster'
 import log from './services/logger'
 import type { AiService } from './services/ai-service'
 import type { AppGridService } from './services/app-grid-service'
@@ -119,6 +120,15 @@ function generalState(services: IpcServices): GeneralState {
     onboardingCompleted: settings.onboardingCompleted,
     updatesCheck: settings.updates.check,
     dataFolder: app.getPath('userData')
+  }
+}
+
+/** Appearance used to (re)generate the system-wide .cur for the current pref. */
+function cursorAppearanceOf(settings: AppSettingsFile): CursorAppearance {
+  return {
+    color: settings.cursorColor,
+    size: settings.cursorSize,
+    opacity: settings.cursorOpacity
   }
 }
 
@@ -232,16 +242,21 @@ export function registerIpcHandlers(services: IpcServices): void {
     assertSettingsSender(event)
     const cursorStyle = cursorStyleSchema.parse(args[0])
     const settings = services.appSettings.get()
-    if (settings.cursorSystemWide) {
-      if (!(SYSTEM_CURSOR_STYLES as readonly string[]).includes(cursorStyle)) {
-        throw new Error('This cursor style is available inside Weendows only.')
-      }
-      services.systemCursor.apply(cursorStyle)
-      if (cursorStyle === 'system') {
-        await services.appSettings.setCursorSystemWide(false)
-      }
+    const wasSystemWide = settings.cursorSystemWide
+    if (wasSystemWide && !(SYSTEM_CURSOR_STYLES as readonly string[]).includes(cursorStyle)) {
+      throw new Error('This cursor style is available inside Weendows only.')
     }
+
+    // Persist first (style, and systemWide=false when dropping to the OS
+    // pointer), then apply, so a throwing Windows apply never leaves the
+    // saved pref behind the on-disk state.
     await services.appSettings.setCursorStyle(cursorStyle)
+    if (wasSystemWide && cursorStyle === 'system') {
+      await services.appSettings.setCursorSystemWide(false)
+    }
+    if (wasSystemWide) {
+      services.systemCursor.apply(cursorStyle, cursorAppearanceOf(settings))
+    }
     services.layout.broadcastState()
     return generalState(services)
   })
@@ -253,18 +268,15 @@ export function registerIpcHandlers(services: IpcServices): void {
     const nextStyle = patch.style ?? settings.cursorStyle
     const nextSystemWide = patch.systemWide ?? settings.cursorSystemWide
 
-    if (nextSystemWide) {
-      if (
-        nextStyle === 'system' ||
-        !(SYSTEM_CURSOR_STYLES as readonly string[]).includes(nextStyle)
-      ) {
-        throw new Error('This cursor style is available inside Weendows only.')
-      }
-      services.systemCursor.apply(nextStyle)
-    } else if (settings.cursorSystemWide) {
-      services.systemCursor.restore()
+    if (
+      nextSystemWide &&
+      (nextStyle === 'system' || !(SYSTEM_CURSOR_STYLES as readonly string[]).includes(nextStyle))
+    ) {
+      throw new Error('This cursor style is available inside Weendows only.')
     }
 
+    // Persist first: a failing Windows apply must never leave the saved pref
+    // behind what the user sees (the renderer toasts the apply error).
     const appearance = { ...patch }
     delete appearance.systemWide
     if (Object.keys(appearance).length > 0) {
@@ -273,7 +285,17 @@ export function registerIpcHandlers(services: IpcServices): void {
     if (patch.systemWide !== undefined) {
       await services.appSettings.setCursorSystemWide(patch.systemWide)
     }
+
+    const saved = services.appSettings.get()
+    // Broadcast before apply/restore: a throwing Windows apply still
+    // propagates the persisted in-app cursor to shells and the renderer.
     services.layout.broadcastState()
+    if (nextSystemWide) {
+      services.systemCursor.apply(nextStyle, cursorAppearanceOf(saved))
+    } else if (settings.cursorSystemWide) {
+      services.systemCursor.restore()
+    }
+
     return generalState(services)
   })
 
@@ -281,18 +303,21 @@ export function registerIpcHandlers(services: IpcServices): void {
     assertSettingsSender(event)
     const enabled = z.boolean().parse(args[0])
     const settings = services.appSettings.get()
+    if (
+      enabled &&
+      (settings.cursorStyle === 'system' ||
+        !(SYSTEM_CURSOR_STYLES as readonly string[]).includes(settings.cursorStyle))
+    ) {
+      throw new Error('Choose a system-wide cursor pack first.')
+    }
+
+    // Persist the flag first, then apply/restore (same order as above).
+    await services.appSettings.setCursorSystemWide(enabled)
     if (enabled) {
-      if (
-        settings.cursorStyle === 'system' ||
-        !(SYSTEM_CURSOR_STYLES as readonly string[]).includes(settings.cursorStyle)
-      ) {
-        throw new Error('Choose a system-wide cursor pack first.')
-      }
-      services.systemCursor.apply(settings.cursorStyle)
+      services.systemCursor.apply(settings.cursorStyle, cursorAppearanceOf(settings))
     } else {
       services.systemCursor.restore()
     }
-    await services.appSettings.setCursorSystemWide(enabled)
     services.layout.broadcastState()
     return generalState(services)
   })

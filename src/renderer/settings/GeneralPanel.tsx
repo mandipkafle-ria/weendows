@@ -3,7 +3,6 @@ import { acceleratorFromKeyEvent, acceleratorLabel } from '../../shared/hotkeys'
 import type { AccentColor, GeneralState, ThemeSource, UpdateState } from '../../shared/types'
 import { ACCENT_COLORS } from '../../shared/types'
 import { t } from '../i18n'
-import CursorGallery from './CursorGallery'
 import type { ToastLevel } from './useToasts'
 
 const ACCENT_LABEL_KEYS: Record<AccentColor, string> = {
@@ -404,13 +403,6 @@ export default function GeneralPanel({
             ))}
           </div>
         </div>
-
-        <CursorGallery
-          key={JSON.stringify(general.cursor)}
-          general={general}
-          onGeneral={onGeneral}
-          toast={toast}
-        />
       </section>
 
       <section className="panel panel-wide">

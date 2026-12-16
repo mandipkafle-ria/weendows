@@ -10201,3 +10201,237 @@ button:disabled {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Phase 1: Cursor panel (.cursor-panel-*)
+   ========================================================================== */
+
+.cursor-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cursor-panel-stagebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.cursor-panel-stage-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cursor-panel-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 190px;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.cursor-panel-stage[data-stage='dark'] {
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 22% 18%, var(--accent-soft), transparent 55%),
+    linear-gradient(135deg, #111318, #1b1e27);
+}
+
+.cursor-panel-stage[data-stage='light'] {
+  color: #14161c;
+  background:
+    radial-gradient(circle at 22% 18%, var(--accent-soft), transparent 55%),
+    linear-gradient(135deg, #f6f7fb, #dfe3ec);
+}
+
+.cursor-panel-stage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 170px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.cursor-panel-stage[data-stage='light'] .cursor-panel-stage-card {
+  border-color: rgba(20, 22, 28, 0.12);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.cursor-panel-stage-card.muted {
+  width: 120px;
+  opacity: 0.6;
+}
+
+.cursor-panel-stage-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cursor-panel-stage-line {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.cursor-panel-stage[data-stage='light'] .cursor-panel-stage-line {
+  background: rgba(20, 22, 28, 0.16);
+}
+
+.cursor-panel-stage-line.short {
+  width: 62%;
+}
+
+.cursor-panel-stage-image {
+  position: absolute;
+  right: 32px;
+  bottom: 34px;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+  pointer-events: none;
+}
+
+.cursor-panel-stage-hint {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.cursor-panel-pulse {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: cursor-pulse 620ms ease-out;
+  pointer-events: none;
+}
+
+.cursor-panel-pulse.pulse-ripple {
+  animation: cursor-pulse 620ms ease-out;
+}
+
+.cursor-panel-pulse.pulse-burst {
+  border-width: 3px;
+  animation: cursor-burst 620ms ease-out;
+}
+
+.cursor-panel-styles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.cursor-panel-hint {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.cursor-panel-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 18px;
+  align-items: start;
+}
+
+.cursor-panel-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cursor-panel-animation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cursor-panel-animation-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cursor-panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+@media (max-width: 760px) {
+  .cursor-panel-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .cursor-panel-stagebar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+/* --- Fix round: click-pulse polish (appended, see plan) --- */
+/* forwards keeps the ring invisible after the 620ms run instead of snapping
+   back to opacity 1. Later rules win over the identical earlier ones. */
+.cursor-panel-pulse {
+  animation: cursor-pulse 620ms ease-out forwards;
+}
+
+.cursor-panel-pulse.pulse-ripple {
+  animation: cursor-pulse 620ms ease-out forwards;
+}
+
+.cursor-panel-pulse.pulse-burst {
+  animation: cursor-burst 620ms ease-out forwards;
+}
+
+/* Redefined so the scale keeps the translate(-50%, -50%) centering that
+   .cursor-panel-pulse needs (the original keyframes dropped it, shifting the
+   ring to the click point's top-left corner mid-animation). */
+@keyframes cursor-pulse {
+  from {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+
+@keyframes cursor-burst {
+  from {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.2);
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  60% {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3);
+    box-shadow: 0 0 0 12px transparent;
+  }
+}

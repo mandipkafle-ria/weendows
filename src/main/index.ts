@@ -221,14 +221,17 @@ if (!hasLock) {
       )
 
       const cursorService = new SystemCursorService({
-        cursorDir: resourcePath('cursors')
+        cursorDir: resourcePath('cursors'),
+        generatedDir: join(userDataDir, 'cache', 'cursors')
       })
       systemCursor = cursorService
       try {
-        cursorService.sync(
-          settingsService.get().cursorStyle,
-          settingsService.get().cursorSystemWide
-        )
+        const cursorSettings = settingsService.get()
+        cursorService.sync(cursorSettings.cursorStyle, cursorSettings.cursorSystemWide, {
+          color: cursorSettings.cursorColor,
+          size: cursorSettings.cursorSize,
+          opacity: cursorSettings.cursorOpacity
+        })
       } catch (error) {
         log.warn('Could not apply the Windows cursor on startup', error)
       }

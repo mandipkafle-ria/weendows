@@ -1,8 +1,14 @@
-import { existsSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import koffi, { type LibraryHandle } from 'koffi'
 import type { CursorStyle } from '../../shared/types'
 import log from '../services/logger'
+import {
+  cursorCacheKey,
+  generateCursorFile,
+  validateCursorFile,
+  type CursorAppearance
+} from './cursor-raster'
 
 const OCR_NORMAL = 32512
 const SPI_SETCURSORS = 0x0057
@@ -25,7 +31,13 @@ export interface SystemCursorBackend {
 }
 
 export interface SystemCursorServiceOptions {
+  /** Bundled fallback packs (resources/cursors). */
   cursorDir: string
+  /**
+   * userData/cache/cursors: generated <hash>.cur files built from the current
+   * colour/size/opacity. When set, generated files win over the bundle.
+   */
+  generatedDir?: string | null
   backend?: SystemCursorBackend | null
 }
 
@@ -78,49 +90,100 @@ function createWindowsBackend(): SystemCursorBackend | null {
 
 export class SystemCursorService {
   private readonly cursorDir: string
+  private readonly generatedDir: string | null
   private readonly backend: SystemCursorBackend | null
-  private applied: CursorStyle | null = null
+  private appliedKey: string | null = null
 
   constructor(options: SystemCursorServiceOptions) {
     this.cursorDir = options.cursorDir
+    this.generatedDir = options.generatedDir ?? null
     this.backend = options.backend === undefined ? createWindowsBackend() : options.backend
   }
 
-  apply(style: CursorStyle): void {
+  apply(style: CursorStyle, appearance?: CursorAppearance): void {
     if (style === 'system') {
       this.restore()
-      return
-    }
-    if (this.applied === style) {
       return
     }
     if (!this.backend) {
       throw new Error('System-wide cursor packs are unavailable.')
     }
 
-    const file = join(this.cursorDir, `${style}.cur`)
-    if (!existsSync(file)) {
-      throw new Error(`The ${style} cursor file is missing.`)
+    const file = this.resolveFile(style, appearance)
+    const key = `${style}@${file}`
+    if (this.appliedKey === key) {
+      return
     }
     this.backend.replace(file)
-    this.applied = style
-    log.info('System-wide cursor applied', { style })
+    this.appliedKey = key
+    log.info('System-wide cursor applied', { style, file })
+  }
+
+  /**
+   * Prefer a generated <hash>.cur built from the current appearance so the
+   * Windows pointer follows colour/size/opacity; fall back to the bundled
+   * pack when generation is impossible. Cached files are re-validated
+   * (header + PNG signatures) before reuse and regenerated on mismatch.
+   * Glow never reaches this path — it is an in-app effect only.
+   */
+  private resolveFile(
+    style: Exclude<CursorStyle, 'system'>,
+    appearance?: CursorAppearance
+  ): string {
+    if (appearance && this.generatedDir) {
+      try {
+        const key = cursorCacheKey(style, appearance)
+        const file = join(this.generatedDir, `${key}.cur`)
+        if (existsSync(file)) {
+          try {
+            if (validateCursorFile(readFileSync(file))) {
+              return file
+            }
+            log.warn('Cached cursor file failed validation; regenerating', { file })
+          } catch (error) {
+            log.warn('Cached cursor file could not be read; regenerating', { file, error })
+          }
+        }
+        mkdirSync(this.generatedDir, { recursive: true })
+        const temp = `${file}.${process.pid}.tmp`
+        try {
+          writeFileSync(temp, generateCursorFile(style, appearance))
+          renameSync(temp, file)
+        } catch (error) {
+          try {
+            unlinkSync(temp)
+          } catch {
+            // Best-effort cleanup of the temp file; the real error follows.
+          }
+          throw error
+        }
+        return file
+      } catch (error) {
+        log.warn('Generated cursor could not be built; trying the bundled pack', error)
+      }
+    }
+
+    const bundled = join(this.cursorDir, `${style}.cur`)
+    if (existsSync(bundled)) {
+      return bundled
+    }
+    throw new Error(`The ${style} cursor file is missing.`)
   }
 
   restore(): void {
-    if (!this.applied || !this.backend) {
+    if (!this.appliedKey || !this.backend) {
       return
     }
     this.backend.restore()
-    this.applied = null
+    this.appliedKey = null
     log.info('System-wide cursor restored')
   }
 
-  sync(style: CursorStyle, enabled: boolean): void {
+  sync(style: CursorStyle, enabled: boolean, appearance?: CursorAppearance): void {
     if (!enabled) {
       this.restore()
       return
     }
-    this.apply(style)
+    this.apply(style, appearance)
   }
 }

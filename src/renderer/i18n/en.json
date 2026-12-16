@@ -33,6 +33,8 @@
       "wallpapersBody": "Set a still, video or interactive HTML backdrop.",
       "taskbar": "Taskbar",
       "taskbarBody": "Pin apps and folders, then choose how Weendows sits on Windows.",
+      "cursor": "Cursor",
+      "cursorBody": "Choose how the pointer looks inside Weendows and, optionally, across Windows.",
       "ai": "AI",
       "aiBody": "Describe a widget and preview it before anything is saved.",
       "about": "About",
@@ -304,6 +306,16 @@
     "limit": "A taskbar can hold up to 32 pinned items."
   },
   "cursor": {
+    "styleTitle": "Style",
+    "stageLabel": "Preview stage",
+    "stageDark": "Dark",
+    "stageLight": "Light",
+    "colorSizeTitle": "Colour & size",
+    "colorSizeBody": "Set the pointer colour, size and opacity. Changes apply instantly.",
+    "effectsTitle": "Effects",
+    "effectsBody": "Glow and click feedback for the pointer inside Weendows.",
+    "glow": "Glow",
+    "glowHint": "A soft blur around the pointer inside Weendows. Glow is in-app only — it never reaches the Windows system-wide cursor.",
     "stageHint": "Move and click here to try the cursor",
     "color": "Colour",
     "size": "Size",
@@ -312,9 +324,15 @@
     "animationRipple": "Ripple",
     "animationBurst": "Burst",
     "animationNone": "None",
-    "systemWideUnsupported": "This style works inside Weendows only. Choose Pixel for system-wide.",
+    "systemWideTitle": "System-wide",
+    "systemWideBody": "Extend the pointer to every Windows app while Weendows runs.",
+    "systemWideGeneratedHint": "Windows receives a generated .cur built from your colour, size and opacity. Glow stays inside Weendows.",
+    "systemWideUnsupported": "Only Pixel and Crosshair apply outside Weendows — choose one above.",
     "applied": "Cursor updated.",
-    "apply": "Apply cursor"
+    "apply": "Apply cursor",
+    "reset": "Reset to defaults",
+    "resetConfirm": "Reset the cursor to the default system pointer?",
+    "resetDone": "Cursor reset to defaults."
   },
   "widgets": {
     "viewsLabel": "Widget views",
