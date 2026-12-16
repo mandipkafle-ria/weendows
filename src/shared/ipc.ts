@@ -20,6 +20,7 @@ import type {
   Notice,
   ShellState,
   TaskbarAnchor,
+  TaskbarItemRef,
   TaskbarSettingsPatch,
   TaskbarState,
   ThemeChangedEvent,
@@ -165,6 +166,8 @@ export const IPC = {
   taskbarLaunchApp: 'taskbar:launch-app',
   taskbarOpenBundle: 'taskbar:open-bundle',
   taskbarOpenSettings: 'taskbar:open-settings',
+  taskbarSetOverflowExpanded: 'taskbar:set-overflow-expanded',
+  taskbarShowItemMenu: 'taskbar:show-item-menu',
   taskbarChanged: 'taskbar:changed',
   openExternal: 'app:open-external'
 } as const
@@ -344,6 +347,10 @@ export interface TaskbarApi {
   launchApp: (appId: string) => Promise<void>
   openBundle: (bundleId: string, anchor: TaskbarAnchor) => Promise<void>
   openSettings: () => void
+  /** Expands/collapses the overflow tray; extraHeight is the measured tray height in px. */
+  setOverflowExpanded: (expanded: boolean, extraHeight: number) => Promise<void>
+  /** Opens the native context menu (Launch/Open folder + Unpin) for a pinned item. `anchor` is the button rect in taskbar-window coordinates. */
+  showItemMenu: (item: TaskbarItemRef, anchor: TaskbarAnchor) => Promise<void>
   onState: (callback: (state: TaskbarState) => void) => () => void
 }
 

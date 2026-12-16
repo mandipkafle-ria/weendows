@@ -279,6 +279,9 @@ export type TaskbarPosition = (typeof TASKBAR_POSITIONS)[number]
 export const TASKBAR_THEMES = ['dark', 'light', 'accent', 'glass'] as const
 export type TaskbarTheme = (typeof TASKBAR_THEMES)[number]
 
+export const TASKBAR_ALIGNMENTS = ['left', 'center', 'right'] as const
+export type TaskbarAlignment = (typeof TASKBAR_ALIGNMENTS)[number]
+
 export type TaskbarItemRef = { type: 'app'; appId: string } | { type: 'bundle'; bundleId: string }
 
 export interface TaskbarSettingsFile {
@@ -292,6 +295,20 @@ export interface TaskbarSettingsFile {
   showClock: boolean
   showSettingsButton: boolean
   items: TaskbarItemRef[]
+  /** Horizontal alignment of the pinned items group (start button stays left). */
+  alignment: TaskbarAlignment
+  /** Icon edge length in px (20-32). */
+  iconSize: number
+  /** Show the app/folder name next to each pinned icon. */
+  showLabels: boolean
+  /** Glass-theme backdrop blur radius in px (0-40). */
+  blurIntensity: number
+  /** Bar corner radius in px (0-24). */
+  cornerRadius: number
+  /** Inset from the screen edge in px (0 = full-bleed, >0 = floating). */
+  margin: number
+  /** Custom bar background colour (#rrggbb) or null to use the theme. */
+  customColor: string | null
 }
 
 export type TaskbarSettingsPatch = Partial<Omit<TaskbarSettingsFile, 'schema'>>

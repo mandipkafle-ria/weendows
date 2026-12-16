@@ -33,6 +33,7 @@ import {
   noArgsSchema,
   permissionSchema,
   taskbarAnchorSchema,
+  taskbarItemSchema,
   taskbarSettingsPatchSchema,
   themeSourceSchema,
   wallpaperFitSchema,
@@ -759,6 +760,24 @@ export function registerIpcHandlers(services: IpcServices): void {
     assertTaskbarSender(services, event)
     assertNoArgs(args)
     showSettingsWindow()
+  })
+
+  ipcMain.handle(IPC.taskbarSetOverflowExpanded, (event, ...args) => {
+    assertTaskbarSender(services, event)
+    const expanded = z.boolean().parse(args[0])
+    // Clamp instead of reject: the renderer measures its own tray height and a
+    // slightly stale measurement should degrade, not error.
+    const extraHeight = Math.max(0, Math.min(320, Math.round(z.number().finite().parse(args[1]))))
+    services.taskbar.setOverflowExpanded(expanded, extraHeight)
+  })
+
+  ipcMain.handle(IPC.taskbarShowItemMenu, (event, ...args) => {
+    assertTaskbarSender(services, event)
+    const item = taskbarItemSchema.parse(args[0])
+    // Bounded finite rect from the renderer; absent/invalid → undefined and the
+    // service falls back to a whole-window anchor.
+    const anchor = taskbarAnchorSchema.optional().safeParse(args[1])
+    services.taskbar.showItemMenu(item, anchor.success ? anchor.data : undefined)
   })
 
   ipcMain.handle(IPC.appAddToHomescreen, async (event, ...args) => {

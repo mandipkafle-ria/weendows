@@ -10435,3 +10435,258 @@ button:disabled {
     box-shadow: 0 0 0 12px transparent;
   }
 }
+
+/* ==========================================================================
+   Phase 2: Taskbar options — new controls + live preview
+   Appended at true EOF (after the Phase 1 cursor section). Existing taskbar
+   settings blocks above stay untouched; nothing here overrides them except
+   where the new markup uses new class names.
+   ========================================================================== */
+
+/* --- Slider cells (SliderField inside the .taskbar-sliders grid) --- */
+
+.taskbar-slider-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.taskbar-slider-cell .field-hint {
+  margin: 0;
+}
+
+/* --- Custom background colour --- */
+
+.taskbar-color-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.taskbar-color-picker {
+  flex: 1 1 320px;
+  max-width: 420px;
+  min-width: 0;
+}
+
+.taskbar-color-picker .color-picker {
+  width: 100%;
+}
+
+/* --- Pin picker: ExpandableSearch replaces the old text input --- */
+
+.taskbar-picker-head .taskbar-search-expand {
+  flex: none;
+}
+
+/* --- Live preview: same --tb-* contract as src/renderer/taskbar/style.css --- */
+
+.tbpreview-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  grid-column: 1 / -1;
+}
+
+.tbpreview-caption {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Mini desktop stage so margin inset, radius and glass blur have context. */
+.tbpreview-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 122, 69, 0.2), transparent 55%),
+    linear-gradient(160deg, #262b3a, #12151d);
+}
+
+.tbpreview-stage[data-position='bottom'] {
+  justify-content: flex-end;
+}
+
+.tbpreview-stage[data-position='top'] {
+  justify-content: flex-start;
+}
+
+.tbpreview-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 0 8px;
+  border-top: 1px solid var(--tb-border);
+  background: var(--tb-bg);
+  color: var(--tb-text);
+  box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.24);
+}
+
+.tbpreview-stage[data-position='top'] .tbpreview-bar {
+  border-top: 0;
+  border-bottom: 1px solid var(--tb-border);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+}
+
+/* Theme values duplicated from the taskbar renderer so preview and bar stay
+   on the same contract (source of truth: src/renderer/taskbar/style.css). */
+.tbpreview-bar[data-theme='dark'] {
+  --tb-bg: rgba(11, 13, 18, var(--tb-opacity));
+  --tb-text: #f0ede4;
+  --tb-muted: #96a0b2;
+  --tb-border: rgba(255, 255, 255, 0.1);
+  --tb-hover: rgba(255, 255, 255, 0.1);
+}
+
+.tbpreview-bar[data-theme='light'] {
+  --tb-bg: rgba(246, 247, 250, var(--tb-opacity));
+  --tb-text: #171a20;
+  --tb-muted: #687181;
+  --tb-border: rgba(0, 0, 0, 0.1);
+  --tb-hover: rgba(0, 0, 0, 0.07);
+}
+
+.tbpreview-bar[data-theme='accent'] {
+  --tb-bg: linear-gradient(
+    180deg,
+    rgba(255, 122, 69, calc(var(--tb-opacity) * 0.42)),
+    rgba(13, 15, 20, var(--tb-opacity))
+  );
+  --tb-text: #fff4ee;
+  --tb-muted: rgba(255, 240, 232, 0.72);
+  --tb-border: rgba(255, 190, 160, 0.28);
+  --tb-hover: rgba(255, 255, 255, 0.14);
+}
+
+.tbpreview-bar[data-theme='glass'] {
+  --tb-bg: rgba(18, 22, 30, calc(var(--tb-opacity) * 0.72));
+  --tb-text: #f4f5f7;
+  --tb-muted: #a5aebc;
+  --tb-border: rgba(255, 255, 255, 0.16);
+  --tb-hover: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(var(--tb-blur, 20px)) saturate(140%);
+}
+
+/* Custom background beats the theme (same specificity, later wins). */
+.tbpreview-bar[data-custom-bg] {
+  --tb-bg: color-mix(in srgb, var(--tb-custom-bg) calc(var(--tb-opacity) * 100%), transparent);
+}
+
+.tbpreview-start,
+.tbpreview-item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: calc(100% - 8px);
+  border-radius: 8px;
+}
+
+.tbpreview-start {
+  width: 30px;
+}
+
+.tbpreview-start span {
+  width: 16px;
+  height: 16px;
+  background-image: radial-gradient(circle, currentColor 1.4px, transparent 1.8px);
+  background-position: 2px 2px;
+  background-size: 6px 6px;
+}
+
+.tbpreview-items {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tbpreview-item {
+  gap: 5px;
+  width: calc(var(--tb-icon-size, 23px) + 12px);
+  padding: 0 4px;
+}
+
+.tbpreview-item img {
+  width: var(--tb-icon-size, 23px);
+  height: var(--tb-icon-size, 23px);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.tbpreview-item > span:first-child {
+  display: grid;
+  width: var(--tb-icon-size, 23px);
+  height: var(--tb-icon-size, 23px);
+  place-items: center;
+  border-radius: 7px;
+  background: var(--tb-hover);
+  color: var(--tb-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tbpreview-item-label {
+  display: none;
+  min-width: 0;
+  max-width: 76px;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tbpreview-bar[data-labels='1'] .tbpreview-item-label {
+  display: block;
+}
+
+.tbpreview-bar[data-labels='1'] .tbpreview-item {
+  width: auto;
+  min-width: calc(var(--tb-icon-size, 23px) + 12px);
+  padding: 0 6px;
+}
+
+.tbpreview-clock {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 38px;
+  line-height: 1.1;
+}
+
+.tbpreview-clock strong {
+  font-size: 10px;
+}
+
+.tbpreview-clock small {
+  color: var(--tb-muted);
+  font-size: 8px;
+}
+
+@media (max-width: 760px) {
+  .taskbar-picker-head .taskbar-search-expand {
+    align-self: flex-start;
+  }
+
+  .taskbar-search-expand.expandable-search-open {
+    width: 100%;
+  }
+}
+
+/* Phase 2 fix: the preview bar picks up the corner-radius control (the base
+   .tbpreview-bar rule above never set a radius). */
+.tbpreview-bar {
+  border-radius: var(--tb-radius, 0px);
+}

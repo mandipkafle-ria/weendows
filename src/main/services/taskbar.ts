@@ -1,4 +1,10 @@
-import { BrowserWindow, screen, type WebContents } from 'electron'
+import {
+  BrowserWindow,
+  Menu,
+  screen,
+  type MenuItemConstructorOptions,
+  type WebContents
+} from 'electron'
 import { join } from 'node:path'
 import { IPC } from '../../shared/ipc'
 import { taskbarSettingsFileSchema } from '../../shared/schemas'
@@ -10,7 +16,7 @@ import type {
   TaskbarState
 } from '../../shared/types'
 import { isSystemTaskbarHidden, setSystemTaskbarHidden } from '../native/system-taskbar'
-import { taskbarBoundsFor } from '../windows/taskbar-bounds'
+import { taskbarBoundsFor, taskbarOverflowRect } from '../windows/taskbar-bounds'
 import type { AppGridService } from './app-grid-service'
 import type { AppLauncher } from './app-launcher'
 import type { AppScanner } from './app-scanner'
@@ -28,8 +34,18 @@ const DEFAULT_TASKBAR_SETTINGS: TaskbarSettingsFile = {
   height: 48,
   showClock: true,
   showSettingsButton: true,
-  items: []
+  items: [],
+  alignment: 'left',
+  iconSize: 23,
+  showLabels: false,
+  blurIntensity: 20,
+  cornerRadius: 0,
+  margin: 0,
+  customColor: null
 }
+
+/** Upper bound for the extra window height the overflow tray may request. */
+const OVERFLOW_MAX_EXTRA = 320
 
 export interface TaskbarServiceOptions {
   file: string
@@ -69,6 +85,8 @@ export class TaskbarService {
   private started = false
   private nativeError: string | null = null
   private reloadBlocked = false
+  /** Extra window height (px) currently reserved for the renderer's overflow tray. */
+  private overflowExtra = 0
   private readonly onDisplayChange = (): void => {
     this.apply()
   }
@@ -139,6 +157,13 @@ export class TaskbarService {
         data.showSettingsButton = patch.showSettingsButton
       }
       if (patch.items !== undefined) data.items = dedupeItems(patch.items)
+      if (patch.alignment !== undefined) data.alignment = patch.alignment
+      if (patch.iconSize !== undefined) data.iconSize = patch.iconSize
+      if (patch.showLabels !== undefined) data.showLabels = patch.showLabels
+      if (patch.blurIntensity !== undefined) data.blurIntensity = patch.blurIntensity
+      if (patch.cornerRadius !== undefined) data.cornerRadius = patch.cornerRadius
+      if (patch.margin !== undefined) data.margin = patch.margin
+      if (patch.customColor !== undefined) data.customColor = patch.customColor
     })
     this.apply()
     return this.state()
@@ -177,6 +202,87 @@ export class TaskbarService {
 
   async flush(): Promise<void> {
     await this.store.flush()
+  }
+
+  /**
+   * Resizes the window for the renderer's overflow tray. `extraHeight` is the
+   * height the renderer measured (clamped here so a bad sender cannot grow the
+   * window past the tray limit); collapsing always resets to the bare bar.
+   */
+  setOverflowExpanded(expanded: boolean, extraHeight: number): void {
+    // Number.isFinite first: Math.round(NaN) stays NaN and would leak into setBounds.
+    const extra = expanded
+      ? Number.isFinite(extraHeight)
+        ? Math.max(0, Math.min(OVERFLOW_MAX_EXTRA, Math.round(extraHeight)))
+        : 0
+      : 0
+    if (extra === this.overflowExtra) {
+      return
+    }
+    this.overflowExtra = extra
+    this.updateBounds()
+  }
+
+  /**
+   * Native context menu for a pinned item. Unknown ids are ignored; unpin goes
+   * through the regular settings update path so state stays the single source
+   * of truth. `anchor` is the button rect in taskbar-window coordinates (what
+   * the renderer measured with getBoundingClientRect); the popover adds the
+   * window's content bounds itself, so screen coordinates would double-offset.
+   */
+  showItemMenu(item: TaskbarItemRef, anchor?: TaskbarAnchor): void {
+    const window = this.window
+    if (!window || window.isDestroyed()) {
+      return
+    }
+    const key = itemKey(item)
+    const isApp = item.type === 'app'
+    const name = isApp
+      ? this.scanner.list().find((entry) => entry.id === item.appId)?.name
+      : this.appGrid.listBundles().find((entry) => entry.id === item.bundleId)?.name
+    if (!name) {
+      return
+    }
+    const template: MenuItemConstructorOptions[] = [
+      {
+        label: isApp ? 'Launch' : 'Open folder',
+        click: () => {
+          if (isApp) {
+            void this.launchApp(item.appId).catch((error: unknown) => {
+              log.warn('Taskbar context menu launch failed', error)
+            })
+            return
+          }
+          // Absent/invalid rects fall back to the whole window in local coords.
+          let rect: TaskbarAnchor
+          if (
+            anchor &&
+            Number.isFinite(anchor.x) &&
+            Number.isFinite(anchor.y) &&
+            Number.isFinite(anchor.width) &&
+            Number.isFinite(anchor.height) &&
+            anchor.width > 0 &&
+            anchor.height > 0
+          ) {
+            rect = { x: anchor.x, y: anchor.y, width: anchor.width, height: anchor.height }
+          } else {
+            const bounds = window.getBounds()
+            rect = { x: 0, y: 0, width: bounds.width, height: bounds.height }
+          }
+          void this.openBundle(item.bundleId, rect).catch((error: unknown) => {
+            log.warn('Taskbar context menu folder open failed', error)
+          })
+        }
+      },
+      { type: 'separator' },
+      {
+        label: 'Unpin from taskbar',
+        click: () => {
+          this.update({ items: this.store.get().items.filter((entry) => itemKey(entry) !== key) })
+        }
+      }
+    ]
+    Menu.buildFromTemplate(template).popup({ window })
   }
 
   destroy(): void {
@@ -228,6 +334,9 @@ export class TaskbarService {
     if (this.window && !this.window.isDestroyed()) {
       return
     }
+    // A fresh window always starts as a bare bar: the 500ms auto-recreate must
+    // not resurrect a stale overflow tray height.
+    this.overflowExtra = 0
 
     const bounds = this.currentBounds()
     const window = new BrowserWindow({
@@ -272,6 +381,10 @@ export class TaskbarService {
     })
     window.webContents.on('did-finish-load', () => {
       if (this.window === window && !window.isDestroyed()) {
+        // A reloaded renderer (crash recovery, dev reload) boots with the tray
+        // collapsed; drop the stale extra height before it paints tall.
+        this.overflowExtra = 0
+        this.updateBounds()
         window.webContents.send(IPC.taskbarChanged, this.state())
         if (!window.isVisible()) {
           window.showInactive()
@@ -312,6 +425,7 @@ export class TaskbarService {
   private closeWindow(): void {
     const window = this.window
     this.window = null
+    this.overflowExtra = 0
     if (window && !window.isDestroyed()) {
       window.destroy()
     }
@@ -326,10 +440,9 @@ export class TaskbarService {
 
   private currentBounds(): { x: number; y: number; width: number; height: number } {
     const display = screen.getPrimaryDisplay()
-    return taskbarBoundsFor(
-      { bounds: display.bounds, workArea: display.workArea },
-      this.store.get()
-    )
+    const settings = this.store.get()
+    const bar = taskbarBoundsFor({ bounds: display.bounds, workArea: display.workArea }, settings)
+    return taskbarOverflowRect(bar, settings.position, this.overflowExtra)
   }
 
   private publish(): void {

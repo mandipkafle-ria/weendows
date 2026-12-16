@@ -9,6 +9,9 @@ const api: TaskbarApi = {
   openSettings: () => {
     void ipcRenderer.invoke(IPC.taskbarOpenSettings)
   },
+  setOverflowExpanded: (expanded, extraHeight) =>
+    ipcRenderer.invoke(IPC.taskbarSetOverflowExpanded, expanded, extraHeight),
+  showItemMenu: (item, anchor) => ipcRenderer.invoke(IPC.taskbarShowItemMenu, item, anchor),
   onState: (callback) => {
     const listener = (_event: IpcRendererEvent, state: TaskbarState): void => {
       callback(state)

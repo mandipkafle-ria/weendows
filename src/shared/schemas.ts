@@ -4,6 +4,7 @@ import {
   ACCENT_COLORS,
   CURSOR_CLICK_ANIMATIONS,
   CURSOR_STYLES,
+  TASKBAR_ALIGNMENTS,
   TASKBAR_MODES,
   TASKBAR_POSITIONS,
   TASKBAR_THEMES,
@@ -164,7 +165,14 @@ export const taskbarSettingsFileSchema = z
     height: z.number().int().min(36).max(72).default(48),
     showClock: z.boolean().default(true),
     showSettingsButton: z.boolean().default(true),
-    items: z.array(taskbarItemSchema).max(32).default([])
+    items: z.array(taskbarItemSchema).max(32).default([]),
+    alignment: z.enum(TASKBAR_ALIGNMENTS).default('left'),
+    iconSize: z.number().int().min(20).max(32).default(23),
+    showLabels: z.boolean().default(false),
+    blurIntensity: z.number().int().min(0).max(40).default(20),
+    cornerRadius: z.number().int().min(0).max(24).default(0),
+    margin: z.number().int().min(0).max(32).default(0),
+    customColor: hexColorSchema.nullable().default(null)
   })
   .passthrough()
 export const taskbarSettingsPatchSchema = z
@@ -177,7 +185,14 @@ export const taskbarSettingsPatchSchema = z
     height: z.number().int().min(36).max(72).optional(),
     showClock: z.boolean().optional(),
     showSettingsButton: z.boolean().optional(),
-    items: z.array(taskbarItemSchema).max(32).optional()
+    items: z.array(taskbarItemSchema).max(32).optional(),
+    alignment: z.enum(TASKBAR_ALIGNMENTS).optional(),
+    iconSize: z.number().int().min(20).max(32).optional(),
+    showLabels: z.boolean().optional(),
+    blurIntensity: z.number().int().min(0).max(40).optional(),
+    cornerRadius: z.number().int().min(0).max(24).optional(),
+    margin: z.number().int().min(0).max(32).optional(),
+    customColor: hexColorSchema.nullable().optional()
   })
   .strict()
 export const taskbarAnchorSchema = z.object({
