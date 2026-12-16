@@ -9,7 +9,7 @@ Use the packaged app, not the dev server, for the final run.
 1. Stop any running copy:
 
    ```powershell
-   Get-Process HomeLayer -ErrorAction SilentlyContinue | Stop-Process -Force
+   Get-Process CustomDesk -ErrorAction SilentlyContinue | Stop-Process -Force
    ```
 
 2. Build the unpacked app:
@@ -21,18 +21,18 @@ Use the packaged app, not the dev server, for the final run.
 3. Start it:
 
    ```powershell
-   .\dist\win-unpacked\HomeLayer.exe
+   .\dist\win-unpacked\CustomDesk.exe
    ```
 
 4. Back up the live user data before destructive tests:
 
    ```powershell
-   $data = Join-Path $env:APPDATA 'HomeLayer'
+   $data = Join-Path $env:APPDATA 'CustomDesk'
    Copy-Item "$data\layout.json" "$env:TEMP\homelayer-layout-backup.json" -Force
    ```
 
-The layout lives at `%APPDATA%\HomeLayer\layout.json`. Widget manifests and files live at
-`%APPDATA%\HomeLayer\widgets\<id>\`.
+The layout lives at `%APPDATA%\CustomDesk\layout.json`. Widget manifests and files live at
+`%APPDATA%\CustomDesk\widgets\<id>\`.
 
 ## 1. Add, drag, resize and restart
 
@@ -54,7 +54,7 @@ The layout lives at `%APPDATA%\HomeLayer\layout.json`. Widget manifests and file
 4. Check the value directly:
 
    ```powershell
-   Get-Content "$env:APPDATA\HomeLayer\layout.json"
+   Get-Content "$env:APPDATA\CustomDesk\layout.json"
    ```
 
 5. Confirm `width` and `height` did not change during a drag.
@@ -72,37 +72,37 @@ The layout lives at `%APPDATA%\HomeLayer\layout.json`. Widget manifests and file
 ### Restart
 
 1. Click **Finish editing**.
-2. Quit HomeLayer from the tray, then start it again.
+2. Quit CustomDesk from the tray, then start it again.
 3. Confirm all three widgets return to the same positions, sizes and stacking order.
 4. Confirm `layout.json` is byte-for-byte unchanged by the restart (unless a pending save
    completed during shutdown).
 
 ## 2. Delete layout.json
 
-1. Quit HomeLayer.
+1. Quit CustomDesk.
 2. Back up and delete the layout:
 
    ```powershell
-   $data = Join-Path $env:APPDATA 'HomeLayer'
+   $data = Join-Path $env:APPDATA 'CustomDesk'
    Copy-Item "$data\layout.json" "$env:TEMP\homelayer-layout-backup.json" -Force
    Remove-Item "$data\layout.json"
    ```
 
-3. Start HomeLayer.
+3. Start CustomDesk.
 4. Confirm one Clock appears at 48,48 and `layout.json` is recreated with one clock placement.
 5. Do not add the other widgets again yet.
 
 ## 3. Corrupt layout.json
 
-1. Quit HomeLayer.
+1. Quit CustomDesk.
 2. Write invalid JSON **without a BOM**:
 
    ```powershell
-   $layout = Join-Path $env:APPDATA 'HomeLayer\layout.json'
+   $layout = Join-Path $env:APPDATA 'CustomDesk\layout.json'
    [IO.File]::WriteAllText($layout, 'this is not json', (New-Object Text.UTF8Encoding($false)))
    ```
 
-3. Start HomeLayer.
+3. Start CustomDesk.
 4. Confirm a file named `layout.json.corrupt-<timestamp>` exists next to `layout.json`.
 5. Confirm Settings shows a warning notice containing the backup file name and that the layout
    was reset.
@@ -110,12 +110,12 @@ The layout lives at `%APPDATA%\HomeLayer\layout.json`. Widget manifests and file
 7. Restore the saved layout:
 
    ```powershell
-   $data = Join-Path $env:APPDATA 'HomeLayer'
-   Get-Process HomeLayer -ErrorAction SilentlyContinue | Stop-Process -Force
+   $data = Join-Path $env:APPDATA 'CustomDesk'
+   Get-Process CustomDesk -ErrorAction SilentlyContinue | Stop-Process -Force
    Copy-Item "$env:TEMP\homelayer-layout-backup.json" "$data\layout.json" -Force
    ```
 
-8. Start HomeLayer and confirm the restored widgets return.
+8. Start CustomDesk and confirm the restored widgets return.
 
 A valid empty layout is different from a missing or corrupt one. Put
 `{ "schema": 1, "placements": [] }` in `layout.json`, start the app, and confirm it shows
@@ -149,7 +149,7 @@ test.
 1. Press **Ctrl+Alt+E**. Confirm every widget shows the edit overlay and Settings changes to
    **Finish editing**.
 2. Press **Ctrl+Alt+E** again. Confirm the overlays disappear.
-3. Right-click the HomeLayer tray icon. Confirm **Edit layout** is unchecked.
+3. Right-click the CustomDesk tray icon. Confirm **Edit layout** is unchecked.
 4. Click **Edit layout** in the tray menu. Confirm the overlays appear and the menu item is
    checked.
 5. Toggle it off from the tray.
@@ -157,11 +157,11 @@ test.
 ### Conflict
 
 1. Occupy Ctrl+Alt+E with another app or a helper process.
-2. Start HomeLayer.
+2. Start CustomDesk.
 3. Open Settings and confirm a warning notice says the global hotkey could not be registered
    and suggests using the tray menu.
-4. Confirm HomeLayer did not crash and the tray item still toggles edit mode.
-5. Release the other app and restart HomeLayer. Confirm the warning is gone and Ctrl+Alt+E
+4. Confirm CustomDesk did not crash and the tray item still toggles edit mode.
+5. Release the other app and restart CustomDesk. Confirm the warning is gone and Ctrl+Alt+E
    works again.
 
 ## 6. Off-screen and minimum-size clamp
@@ -202,7 +202,7 @@ test.
 1. Right-click a widget and choose **Opacity > 80%**.
 2. Confirm the change is visible immediately and Settings shows `80%` for that widget.
 3. Choose **60%** and confirm it is still live.
-4. Quit and restart HomeLayer.
+4. Quit and restart CustomDesk.
 5. Confirm the opacity is still 60% and the window is still translucent.
 6. Repeat for 100%.
 
@@ -212,7 +212,7 @@ test.
 2. Confirm the dialog appears. Click **Cancel** and confirm the widget stays.
 3. Click **Remove** again and confirm **Remove**. The widget disappears and the row count drops
    by one.
-4. Confirm the built-in files remain at `%APPDATA%\HomeLayer\widgets\clock\` (built-ins delete
+4. Confirm the built-in files remain at `%APPDATA%\CustomDesk\widgets\clock\` (built-ins delete
    only the placement).
 5. Confirm Date shows the day, month and year and Calendar shows a month grid with today
    highlighted.

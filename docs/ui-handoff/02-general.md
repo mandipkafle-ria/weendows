@@ -10,7 +10,7 @@
 
 General is the "whole app" tab: launch with Windows, the global edit-layout
 shortcut, settings/widget theme, accent, the custom cursor pack, and maintenance.
-It should answer three questions fast: *How does HomeLayer start and get invoked?
+It should answer three questions fast: *How does CustomDesk start and get invoked?
 How does it look? How do I recover or inspect it?*
 
 ## 2. Current layout
@@ -21,8 +21,8 @@ Startup, appearance and maintenance for the whole app.        ● Running   v1.4
 ──────────────────────────────────────────────────────────────────────────────
 ┌─ Startup ──────────────────────────────────────────────────────────────────┐
 │ Startup, appearance and maintenance for the whole app.                     │
-│ Start HomeLayer with Windows                         [switch]              │
-│ HomeLayer starts hidden in the tray.                                       │
+│ Start CustomDesk with Windows                         [switch]              │
+│ CustomDesk starts hidden in the tray.                                       │
 └────────────────────────────────────────────────────────────────────────────┘
 ┌─ Edit-layout shortcut ─────────────────────────────────────────────────────┐
 │ Press the shortcut to toggle edit mode from anywhere.                      │
@@ -42,7 +42,7 @@ Startup, appearance and maintenance for the whole app.        ● Running   v1.4
 │  └────────────────────────────────────────────────┘  Glow    [slider] 60%  │
 │                                                      Click animation       │
 │                                                      [Ripple][Burst][None] │
-│  Use outside HomeLayer                                          [switch]   │
+│  Use outside CustomDesk                                          [switch]   │
 │  Replaces the normal Windows arrow…                                        │
 │                                                      [Cancel] [Apply cursor]│
 └────────────────────────────────────────────────────────────────────────────┘
@@ -73,7 +73,7 @@ viewport height.
 | Cursor | Opacity 10–100% | Draft only; disabled for System | — |
 | Cursor | Glow 0–100% | Draft only; enabled only for Neon/Ring | — |
 | Cursor | Click animation segmented | Draft only; disabled for System | — |
-| Cursor | "Use outside HomeLayer" switch | Draft only; Windows; only Dot/Neon/Pixel | — |
+| Cursor | "Use outside CustomDesk" switch | Draft only; Windows; only Dot/Neon/Pixel | — |
 | Cursor | Cancel / Apply | Revert draft / commit | `setCursor` |
 | Maintenance | Reset layout | Native `window.confirm`; info toast on cancel | `resetLayout` |
 | Maintenance | Open data folder | Opens Explorer | `openDataFolder` |
@@ -88,8 +88,8 @@ viewport height.
 
 Startup:
 - **Startup** / intro **Startup, appearance and maintenance for the whole app.**
-- **Start HomeLayer with Windows**
-- Hint: **HomeLayer starts hidden in the tray.** or **Available after installing a
+- **Start CustomDesk with Windows**
+- Hint: **CustomDesk starts hidden in the tray.** or **Available after installing a
   packaged build.**
 
 Shortcut:
@@ -115,10 +115,10 @@ Cursor:
 - **Colour**, **Size**, **Opacity**, **Glow intensity**, **Click animation**,
   **Ripple**, **Burst**, **None**
 - Stage hint: **Move and click here to try the cursor**
-- Scope: **Use outside HomeLayer**; hint **Replaces the normal Windows arrow in every
-  app while HomeLayer runs. Text, resize and hand cursors stay native. Restores when
-  HomeLayer quits; if it crashes, relaunch and switch this off.**
-- Unsupported: **This style works inside HomeLayer only. Choose Dot, Neon or Pixel for
+- Scope: **Use outside CustomDesk**; hint **Replaces the normal Windows arrow in every
+  app while CustomDesk runs. Text, resize and hand cursors stay native. Restores when
+  CustomDesk quits; if it crashes, relaunch and switch this off.**
+- Unsupported: **This style works inside CustomDesk only. Choose Dot, Neon or Pixel for
   system-wide.**
 - **Cancel**, **Apply cursor**; success **Cursor updated.**
 
@@ -210,7 +210,7 @@ Rework General as a calm, scannable settings index rather than four stacked card
   "Use Windows setting"; show which one is currently resolved.
 - Present cursor styles as a visual gallery with consistent preview art and a
   prominent live playground; keep the click animation test.
-- Move "Use outside HomeLayer" next to the style choice or into a clearly labeled
+- Move "Use outside CustomDesk" next to the style choice or into a clearly labeled
   scope switch with an inline warning/confirmation; explain that only three styles
   support it instead of silently disabling.
 - Turn shortcut recording into a small modal/inline capture state with clear

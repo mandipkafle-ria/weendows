@@ -22,7 +22,7 @@ Status: automated checks pass; interactive desktop checks are pending.
   inherited the settings page `color-scheme`, which made Chromium paint an opaque canvas.
   Setting `color-scheme: normal` on `.widget-preview iframe` restored transparency.
 - System-wide cursor smoke run with an isolated profile:
-  - The **Use outside HomeLayer** switch is disabled while the System pack is selected.
+  - The **Use outside CustomDesk** switch is disabled while the System pack is selected.
   - Selecting Neon enables it; turning it on persists `cursorSystemWide: true`.
   - Turning it off persists `cursorSystemWide: false` and calls the Windows restore path.
   - Quitting with it enabled restores the pointer; relaunching reapplies the saved pack.
@@ -37,7 +37,7 @@ Status: automated checks pass; interactive desktop checks are pending.
 - [ ] Confirm widget rounded corners stay transparent over a light and a dark wallpaper.
 - [ ] Change opacity on the desktop and confirm corners remain rounded.
 - [ ] Toggle edit mode and check the custom cursor pack on the overlay and buttons.
-- [ ] Enable **Use outside HomeLayer** with Dot, Neon, and Pixel; check the pointer over the
+- [ ] Enable **Use outside CustomDesk** with Dot, Neon, and Pixel; check the pointer over the
       desktop and another app, then disable it and confirm the Windows pointer returns.
 - [ ] Quit with the system-wide cursor enabled and confirm the Windows pointer is restored;
       relaunch and confirm the saved pack is reapplied.

@@ -5,9 +5,9 @@ Use this checklist for the manual-only Phase 5 acceptance items. Automated cover
 
 ## Setup
 
-1. Back up `%APPDATA%\HomeLayer\layout.json` and `grids.json`/`groups.json`, or use a disposable
+1. Back up `%APPDATA%\CustomDesk\layout.json` and `grids.json`/`groups.json`, or use a disposable
    Windows profile. Do not use the real Gemini key for these tests.
-2. Launch `dist\win-unpacked\HomeLayer.exe`.
+2. Launch `dist\win-unpacked\CustomDesk.exe`.
 3. In Settings, add the **Apps** widget. Confirm that Settings stays responsive while the status
    changes from scanning to a count.
 4. Use a safe temporary shortcut for launch and watcher tests:
@@ -15,10 +15,10 @@ Use this checklist for the manual-only Phase 5 acceptance items. Automated cover
    ```powershell
    $start = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'
    $shell = New-Object -ComObject WScript.Shell
-   $normal = $shell.CreateShortcut((Join-Path $start 'HomeLayer Test.lnk'))
+   $normal = $shell.CreateShortcut((Join-Path $start 'CustomDesk Test.lnk'))
    $normal.TargetPath = 'C:\Windows\System32\notepad.exe'
    $normal.Save()
-   $admin = $shell.CreateShortcut((Join-Path $start 'HomeLayer Admin Test.lnk'))
+   $admin = $shell.CreateShortcut((Join-Path $start 'CustomDesk Admin Test.lnk'))
    $admin.TargetPath = 'C:\Windows\regedit.exe'
    $admin.Save()
    ```
@@ -34,12 +34,12 @@ Use this checklist for the manual-only Phase 5 acceptance items. Automated cover
 
 ## 2. Launch, administrator prompt, deleted shortcut
 
-- Open **Add apps**, search for `HomeLayer Test`, add it, and close the picker.
+- Open **Add apps**, search for `CustomDesk Test`, add it, and close the picker.
 - Click the tile.
 - Expected: Notepad opens.
-- Add `HomeLayer Admin Test` and click it.
+- Add `CustomDesk Admin Test` and click it.
 - Expected: the normal Windows UAC prompt appears. Cancel it. No custom prompt replaces UAC.
-- Delete `HomeLayer Test.lnk` from the Start Menu while its tile is still visible, then click the
+- Delete `CustomDesk Test.lnk` from the Start Menu while its tile is still visible, then click the
   tile before the background rescan removes it.
 - Expected: a toast says the app could not be launched and offers **Remove from grid**. Click
   Remove and confirm the tile disappears.
@@ -97,15 +97,15 @@ toast test, click immediately after deleting the `.lnk`.
 ## 6. Persistence
 
 - Rename a bundle, rename the App Grid title, reorder its apps, and reorder the grid.
-- Quit HomeLayer completely and relaunch.
+- Quit CustomDesk completely and relaunch.
 - Expected: the grid title, grid order, bundle names, bundle membership, and bundle app order
   are restored. The packaged checks restored 73 items, the `Work` bundle, and the `Focus` title.
 
 ## 7. Watcher
 
-- Create `HomeLayer Test.lnk` using the setup command.
+- Create `CustomDesk Test.lnk` using the setup command.
 - Open the picker and click **Refresh** if needed.
-- Expected: `HomeLayer Test` appears within about 5 seconds.
+- Expected: `CustomDesk Test` appears within about 5 seconds.
 - Delete the shortcut.
 - Expected: the app leaves the picker/list within about 5 seconds.
 - Repeat with the manual Refresh button and confirm it produces the same result.
@@ -124,7 +124,7 @@ observed the same errors.
 
 ## 9. Icons at 100 and 150 percent
 
-- Set display scaling to 100 percent, restart HomeLayer, and inspect the grid.
+- Set display scaling to 100 percent, restart CustomDesk, and inspect the grid.
 - Repeat at 150 percent.
 - Expected: icons are sharp on their 44 px plates, labels are one line with ellipsis, and no
   shortcut-arrow overlay appears. UWP apps use manifest icons, Steam games use library-cache
@@ -135,7 +135,7 @@ observed the same errors.
 ## 10. Memory
 
 - Add about 60 apps to the grid.
-- Open Task Manager, Details tab, and find the HomeLayer renderer processes.
+- Open Task Manager, Details tab, and find the CustomDesk renderer processes.
 - Expected: the App Grid and Clock renderer working sets are measurable. The latest packaged
   run reported 188 MB total: about 103 MB for the App Grid and 85 MB for the Clock at 125
   percent. There is no hard v1 budget; record the result rather than failing on a threshold.
@@ -154,9 +154,9 @@ observed the same errors.
 ## 12. Cleanup
 
 - Remove the test tiles and bundle from the grid.
-- Delete `HomeLayer Test.lnk` and `HomeLayer Admin Test.lnk`.
+- Delete `CustomDesk Test.lnk` and `CustomDesk Admin Test.lnk`.
 - Restore the backed-up layout and grid/group files if the run used the normal profile.
-- Confirm the App Grid is not left running after quitting HomeLayer.
+- Confirm the App Grid is not left running after quitting CustomDesk.
 
 ## Result record
 

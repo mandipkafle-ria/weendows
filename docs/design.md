@@ -1,4 +1,4 @@
-# HomeLayer — Themed Widget Gallery
+# CustomDesk — Themed Widget Gallery
 ## Design Specification for Google Stitch
 
 > **Document purpose:** A complete, screen-by-screen design brief for generating
@@ -6,7 +6,7 @@
 > the layout and visual language, calls out interactive states, and lists the exact
 > content to appear. Reference the design system section at the end for tokens.
 >
-> **App context:** HomeLayer is a premium Windows desktop customization tool
+> **App context:** CustomDesk is a premium Windows desktop customization tool
 > (Electron + React). The settings window is 880 × 620 px (min 720 × 520).
 > The aesthetic goal is "creative studio, not control panel."
 
@@ -151,7 +151,7 @@ launcher, not a Windows Settings clone.
 sidebar 220px                       workspace
 +------------------------------+    +---------------------------------------+
 |                              |    |                                       |
-|  [logo]  HomeLayer           |    |  [active section content]             |
+|  [logo]  CustomDesk           |    |  [active section content]             |
 |                              |    |                                       |
 |  DESKTOP                     |    |                                       |
 |  [icon] General              |    |                                       |
@@ -176,7 +176,7 @@ sidebar 220px                       workspace
 - Background: `--sidebar` (`#0d0f14`) with a subtle vertical gradient
   (transparent to `rgba(255,122,69,.03)` at bottom)
 - Brand mark: a 28 x 28 rounded square with a 3x3 grid of dots using `--accent`
-- Brand name: "HomeLayer" in 15 px / 700, `--text`
+- Brand name: "CustomDesk" in 15 px / 700, `--text`
 - No subtitle in sidebar
 - Nav group labels: 9 px / 700 / uppercase / `--faint`, 24 px top margin
 - Nav items: 36 px tall rows, 12 px label, 20 px icon SVG
@@ -671,7 +671,7 @@ Use these prompts in Google Stitch to generate each screen:
 ### Prompt Template
 
 ```
-Design a screen for HomeLayer, a premium Windows desktop widget customization app
+Design a screen for CustomDesk, a premium Windows desktop widget customization app
 (Electron window, 880 x 620 px). Style: dark mode, premium creative tool,
 dense but polished, no gradients everywhere, restrained micro-motion.
 Design system: #08090c base, #12151b panels, #ff7a45 accent, Segoe UI font.
@@ -683,7 +683,7 @@ Design system: #08090c base, #12151b panels, #ff7a45 accent, Segoe UI font.
 ```
 ...template above...
 Show the redesigned app shell with a 220 px dark sidebar containing:
-branded HomeLayer dot-grid logo, nav groups (DESKTOP: General/Widgets/Wallpaper;
+branded CustomDesk dot-grid logo, nav groups (DESKTOP: General/Widgets/Wallpaper;
 TOOLS: Apps/AI Studio; APP: About), version and Running status in footer.
 The workspace area shows the Widgets section active with a floating section
 label "DESKTOP / Widgets" and a soft radial orange glow at top-right.

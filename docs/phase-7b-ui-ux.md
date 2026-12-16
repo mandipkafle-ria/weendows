@@ -77,7 +77,7 @@ Replace the functional but generic settings UI with a focused desktop control ce
 - Add persisted app cursor packs: System, Dot, Neon, Pixel. Apply inside settings and widget edit chrome only by default.
 - Add an explicit Windows-only opt-in to apply the normal pointer across the desktop; keep text, hand, and resize cursors native and restore the Windows scheme on disable or quit.
 - Respect reduced motion and keep native text cursors for editable fields.
-- Acceptance: choices apply immediately across open windows and survive restart; the system-wide option restores the previous Windows pointer when disabled or when HomeLayer exits.
+- Acceptance: choices apply immediately across open windows and survive restart; the system-wide option restores the previous Windows pointer when disabled or when CustomDesk exits.
 
 ### 7B.7 Verification and documentation
 

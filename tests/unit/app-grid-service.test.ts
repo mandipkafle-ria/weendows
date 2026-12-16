@@ -17,7 +17,7 @@ const app: AppEntry = {
 
 describe('app grid title', () => {
   it('persists a trimmed title without dropping grid items', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'homelayer-grid-title-'))
+    const root = await mkdtemp(join(tmpdir(), 'Weendows-grid-title-'))
     try {
       const grids = new JsonStore<AppGridFile>({
         file: join(root, 'grids.json'),
@@ -54,7 +54,7 @@ describe('app grid title', () => {
   })
 
   it('ignores an empty title', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'homelayer-grid-title-'))
+    const root = await mkdtemp(join(tmpdir(), 'Weendows-grid-title-'))
     try {
       const grids = new JsonStore<AppGridFile>({
         file: join(root, 'grids.json'),

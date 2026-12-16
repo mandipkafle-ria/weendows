@@ -18,17 +18,17 @@ About
 Version, licenses and recovery tools.                           ● Running  v1.4.2
 ──────────────────────────────────────────────────────────────────────────────
 ┌─ HOMELAYER ────────────────────────────────────────────────────────────────┐
-│ About HomeLayer                              Version 1.4.2                 │
+│ About CustomDesk                              Version 1.4.2                 │
 │ Version, licenses and recovery tools.        win32 / x64                   │
 └────────────────────────────────────────────────────────────────────────────┘
 ┌─ Windows wallpaper ───────────────────────────────────── [Restore Windows…]┐
-│ If HomeLayer set your wallpaper, restore the one Windows had before.        │
+│ If CustomDesk set your wallpaper, restore the one Windows had before.        │
 └────────────────────────────────────────────────────────────────────────────┘
 ┌─ Problems and feedback ───────────────────────────── [Open the issue tracker]┐
 │ Report a bug or suggest an improvement on GitHub.                           │
 └────────────────────────────────────────────────────────────────────────────┘
 ┌─ Third-party licenses ─────────────────────────────────────────────────────┐
-│ HomeLayer uses open-source software and the DotGothic16 font.              │
+│ CustomDesk uses open-source software and the DotGothic16 font.              │
 │ ▸ Third-party licenses                                                     │
 └────────────────────────────────────────────────────────────────────────────┘
 ┌─ Native check ───────────────────────────────────────────── [Run native check]┐
@@ -45,7 +45,7 @@ a developer diagnostic all share equal visual weight.
 
 | Element | Details |
 |---|---|
-| Hero | Eyebrow **HomeLayer**, h2 **About HomeLayer**, intro; version block right with **Version {version}** and **{platform} / {arch}** |
+| Hero | Eyebrow **CustomDesk**, h2 **About CustomDesk**, intro; version block right with **Version {version}** and **{platform} / {arch}** |
 | Restore | Copy + primary **Restore Windows wallpaper**; calls `restoreOriginalWallpaper`; success/error toast |
 | Issue tracker | Copy + **Open the issue tracker**; calls `openExternal('https://github.com/mandipkafle-ria/weendows/issues')` |
 | Licenses | Async `getLicenses()`; loading text; error text; collapsed `<details>` whose summary repeats the title, containing a `<pre>` of the full license text |
@@ -54,11 +54,11 @@ a developer diagnostic all share equal visual weight.
 
 ## 4. Copy inventory
 
-- **About HomeLayer** · **Version, licenses and recovery tools.**
+- **About CustomDesk** · **Version, licenses and recovery tools.**
 - **Version {version}** · **{platform} / {arch}**
-- **Windows wallpaper** · **If HomeLayer set your wallpaper, restore the one Windows
+- **Windows wallpaper** · **If CustomDesk set your wallpaper, restore the one Windows
   had before.** · **Restore Windows wallpaper** · **Windows wallpaper restored.**
-- **Third-party licenses** · **HomeLayer uses open-source software and the DotGothic16
+- **Third-party licenses** · **CustomDesk uses open-source software and the DotGothic16
   font.** · **Could not load licenses: {error}**
 - **Problems and feedback** · **Report a bug or suggest an improvement on GitHub.** ·
   **Open the issue tracker**
@@ -98,7 +98,7 @@ a developer diagnostic all share equal visual weight.
 2. **Version appears three times** across the shell and this page (header pill, sidebar
    footer, About hero).
 3. **Restore is duplicated** in Wallpaper and here, with different surrounding context
-   and no indication whether HomeLayer currently owns the wallpaper. Pressing it when
+   and no indication whether CustomDesk currently owns the wallpaper. Pressing it when
    there is no original may fail or do nothing.
 4. **Native check is developer jargon** exposed with equal weight to user-facing
    recovery. "Call user32.dll through koffi", "Progman handle", and "Tick count" are
@@ -119,7 +119,7 @@ a developer diagnostic all share equal visual weight.
 Turn About into a compact identity + support page:
 
 - Lead with a real brand block: mark/wordmark, version, build channel, platform, and
-  one short line about HomeLayer. Remove duplicate version/subtitle text from the
+  one short line about CustomDesk. Remove duplicate version/subtitle text from the
   page body.
 - Group links (website, docs, issue tracker, licenses) into a clean row/list with
   external-link affordances. Keep the existing URLs and `openExternal`.

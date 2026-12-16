@@ -17,7 +17,7 @@ let wallpapersDir: string
 let outsideDir: string
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'homelayer-wallpaper-paths-'))
+  root = await mkdtemp(join(tmpdir(), 'Weendows-wallpaper-paths-'))
   wallpapersDir = join(root, 'wallpapers')
   outsideDir = join(root, 'outside')
   await mkdir(wallpapersDir, { recursive: true })

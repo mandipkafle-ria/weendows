@@ -22,7 +22,7 @@ all eight; the primary target is the **shell/edit overlay and desktop chrome**.
 ```
 Windows desktop (Explorer)
 ├── WorkerW / Progman layer
-│   └── HomeLayer wallpaper host (full-screen, behind desktop icons)
+│   └── CustomDesk wallpaper host (full-screen, behind desktop icons)
 ├── Desktop icons (Explorer-owned, not ours)
 ├── Widget windows (transparent, frameless, one per widget)
 │   ├── widget-shell: <iframe src="widget://…"> + edit overlay
@@ -38,7 +38,7 @@ Windows desktop (Explorer)
 - The wallpaper host is attached behind the icon layer using `WorkerW`/`Progman`
   native code; HTML wallpapers are sandboxed and receive pause/mouse events.
 - There is no desktop "canvas" UI of our own; Explorer still owns icons, selection,
-  and wallpaper behaviour. HomeLayer adds floating windows and an edit layer.
+  and wallpaper behaviour. CustomDesk adds floating windows and an edit layer.
 
 ## 3. Widget shell and edit overlay
 
@@ -230,7 +230,7 @@ App Grid is effectively an app inside a widget:
 1. **Edit mode is intimidating and unclear**: a dashed rectangle + two unlabeled
    circular icons, no onboarding, no legend, no exit affordance in the overlay.
 2. **No settings shortcut**: the shell exposes Edit with AI and Remove only; there is
-   no “Widget settings” or “Open in HomeLayer” affordance even though the shell has an
+   no “Widget settings” or “Open in CustomDesk” affordance even though the shell has an
    IPC action to open settings.
 3. **Gear is misleading for built-ins**: it opens the AI editor for widgets that cannot
    be edited there; the settings list correctly hides Edit with AI for built-ins.
@@ -273,7 +273,7 @@ Redesign the desktop chrome (not necessarily every built-in widget):
 - **Crash badge**: redesign as a compact, theme-aware problem card with plain-language
   title, one primary action, and an overflow (Reload / Disable / Open settings /
   Details). Use i18n and app tokens.
-- **Desktop entry points**: add a discoverable way to open HomeLayer settings and
+- **Desktop entry points**: add a discoverable way to open CustomDesk settings and
   wallpaper settings from the desktop (context menu on a widget or a small tray/menu
   affordance), using existing IPC if available.
 - **App Grid**: at minimum align its drawer/chips with the app's tokens and accent;

@@ -49,6 +49,7 @@
 - **Alternatives considered:** Choosing a final reverse-DNS ID now. That would require a domain
   decision before the release phase.
 - **Follow-up:** Replace the placeholder app ID and finalize icons in Phase 8 before publishing.
+  Superseded on 2026-11-01 by the frozen `com.mandipkafle.homelayer` identity.
 
 ## 2026-10-24 — Repository name is `weendows`
 
@@ -877,3 +878,111 @@ color-scheme: normal !important; }`. Widgets may opt into dark native controls b
 - **Follow-up:** Manual check at 100%, 125%, and 150% scaling, and confirm the user's Windows
   cursor scheme is unchanged after quitting. After a crash, relaunch HomeLayer and disable the
   toggle to restore the pointer.
+
+## 2026-11-01 - Freeze the release identity
+
+- **Phase:** 8
+- **Context:** The appId placeholder from Phase 0 would break updates, notification toasts and
+  the autostart entry if it changed after the first public release. The public repository is
+  `mandipkafle-ria/weendows`.
+- **Decision:** Freeze `appId` to `com.mandipkafle.homelayer`, author to `Mandip Kafle`, and
+  publisher owner/repo to `mandipkafle-ria/weendows`. Keep the product name `HomeLayer` and the
+  MIT license. Do not change the appId after `v1.0.0`.
+- **Evidence:** `APP_ID` in `src/shared/constants.ts`, `electron-builder.yml`, `package.json`
+  and `app.setAppUserModelId` all use the same value.
+- **Alternatives considered:** A domain-based reverse-DNS ID. No product domain exists yet, and
+  the GitHub identity is stable and free.
+- **Follow-up:** If the SaaS plan introduces a domain, keep the desktop appId unchanged because
+  existing installs already wrote the autostart value with it.
+
+## 2026-11-01 - One resourcePath helper for packaged and development files
+
+- **Phase:** 8
+- **Context:** Built-in widgets, wallpapers, fonts, cursors, the SDK and licenses lived in
+  several `app.getAppPath()` and `process.resourcesPath` expressions. A packaged build that
+  used only `out/**` and `package.json` would have missed the SDK and font files.
+- **Decision:** Route every runtime resource through `resourcePath(...)`, implemented by the
+  pure `resourcePathFor` helper. Packaged builds read `process.resourcesPath`; development
+  builds read `<appPath>/resources`. electron-builder copies builtin widgets, builtin
+  wallpapers, fonts, cursors, the widget SDK and the license file to `extraResources`.
+- **Evidence:** `tests/unit/resource-path.test.ts` covers both branches. A packaged
+  `dist:dir` build passes the Playwright smoke test, including the bundled koffi native check.
+- **Alternatives considered:** Keeping `app.asar.unpacked` paths for cursors. That couples
+  runtime resources to asar details and still does not cover the SDK.
+- **Follow-up:** Re-run the packaged smoke test after adding any new runtime resource.
+
+## 2026-11-01 - Updates are consent-based and installed-build only
+
+- **Phase:** 8
+- **Context:** electron-updater can download and install automatically. A surprise restart while
+  widgets or a live wallpaper are running would look like a crash, and the portable exe has no
+  stable install location to update.
+- **Decision:** Check for updates only in an installed build, never in development or the
+  portable exe, and obey the `updates.check` setting (default on). Auto-download and
+  auto-install-on-quit are off. A check shows one Windows notification and an About banner; the
+  user presses Download, then Restart and install. Before `quitAndInstall`, stores are flushed,
+  wallpapers are closed and the system cursor/taskbar state is restored.
+- **Evidence:** `updaterPolicy` unit tests cover not packaged, portable, switch off and allowed.
+  The updater uses the built-in token in the Release workflow and GitHub release drafts.
+- **Alternatives considered:** Auto-download on discovery. It spends bandwidth without consent
+  and does not remove the need for an install prompt.
+- **Follow-up:** Publish `v1.0.0-rc.1`, install it, then publish `v1.0.0-rc.2` and confirm the
+  update keeps layout, keys, bundles and wallpapers. Test only in an installed build because
+  notifications use the installed AppUserModelId.
+
+## 2026-11-01 - Phase 8 manual release work is tracked, not assumed
+
+- **Phase:** 8
+- **Context:** Steps 12-15 need a clean Windows account, two release candidates, an eight-hour
+  soak test on the installed build and a second PC. They cannot be completed from the
+  development machine alone.
+- **Decision:** Implement steps 1-11, produce the installer and portable exe, and leave steps
+  12-15 as an explicit checklist. Do not claim the success-criteria numbers until they are
+  measured on the installed build.
+- **Evidence:** `npm run dist:dir` produces `release/win-unpacked`; the release workflow creates
+  a draft, not a public release.
+- **Alternatives considered:** Publishing `v1.0.0` from this task. That would skip the
+  clean-machine and update tests the phase requires.
+- **Follow-up:** Run the clean-machine table, the RC update test and the eight-hour test, fill
+  the sign-off table, then publish `v1.0.0`.
+
+## 2026-11-02 - Release candidates use their own update channel
+
+- **Phase:** 8
+- **Context:** Step 13 needs an installed `v1.0.0-rc.1` to discover `v1.0.0-rc.2`, but a stable
+  release must never receive pre-releases. electron-updater checks the `beta` channel when it is
+  allowed to consider pre-releases, and the `latest` channel otherwise.
+- **Decision:** `allowPrerelease` is on only when the running version itself has a semver
+  pre-release suffix (`1.0.0-rc.1`). Stable builds stay on `latest` and ignore pre-releases.
+  Release tags like `v1.0.0-rc.1` are marked as pre-release on GitHub so the stable channel
+  never lists them.
+- **Evidence:** `allowPrerelease()` in `updater-policy.ts` is covered by `tests/unit/updater.test.ts`.
+- **Alternatives considered:** A dedicated settings switch. It would expose a channel choice to
+  non-technical users and change behavior per user instead of per build.
+- **Follow-up:** During the RC update test, confirm rc.1 discovers rc.2 and a stable build stays
+  on whichever stable channel the tag publishes.
+
+## 2026-11-03 - Product renamed to CustomDesk; appId changed before any public release
+
+- **Phase:** rebrand (owner request, between phases)
+- **Context:** The product name HomeLayer did not read well. No public release has shipped and
+  v1.0.0 has no installed users outside the local machine, so both the brand and the appId can
+  change now without breaking update paths, stored data or users.
+- **Decision:** Rename the product to CustomDesk everywhere it is user-visible (productName,
+  installer, registry autostart key, UI strings, docs). Change the appId from
+  `com.mandipkafle.homelayer` to `com.mandipkafle.customdesk` and refreeze it. Keep the
+  technical identifiers that touch stored data and files: the `homelayer` package name, the
+  `homelayer://` deep-link scheme, `.hlwidget` and `.hlsetup` file extensions and the
+  `HL_*` shared prefixes, so existing local files keep working. App data therefore moves from
+  `%APPDATA%\HomeLayer` to `%APPDATA%\CustomDesk`; move or re-create local layout, widgets
+  and wallpapers on the next dev run.
+- **Evidence:** Rebrand patch touched electron-builder.yml, src/shared/constants.ts, i18n,
+  installer.nsh, scripts and tests; `Select-String HomeLayer` is clean on every file except
+  historical results and this log.
+- **Alternatives considered:** Keeping the old appId while rebranding. It would make the brand
+  and identity permanent mismatch for zero benefit. Renaming file extensions now. It would
+  invalidate existing saved `.hlwidget` files for no user-visible gain.
+- **Follow-up:** Regenerate `release/` artifacts (`npm run dist`) before the Phase 1
+  freeze; regenerated latest.yml and installer names must say `CustomDesk`. Confirm a
+  clean 
+pm run dist:dir on the next session.

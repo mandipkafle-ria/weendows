@@ -36,8 +36,8 @@ describe('steam manifests', () => {
 
 describe('steam library scanning', () => {
   it('adds installed games, skips redistributables, and deduplicates app ids', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'homelayer-steam-'))
-    const extra = await mkdtemp(join(tmpdir(), 'homelayer-steam-library-'))
+    const root = await mkdtemp(join(tmpdir(), 'Weendows-steam-'))
+    const extra = await mkdtemp(join(tmpdir(), 'Weendows-steam-library-'))
     try {
       await writeManifest(root, '1422450', 'Deadlock')
       await writeManifest(root, '228980', 'Steamworks Common Redistributables')

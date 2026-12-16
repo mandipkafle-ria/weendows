@@ -8,15 +8,15 @@ flow, accessibility, and the performance budget that the automated tests cannot 
 1. Build and launch the unpacked app:
    ```powershell
    npm run build:unpack
-   dist\win-unpacked\HomeLayer.exe
+   dist\win-unpacked\CustomDesk.exe
    ```
 2. Confirm the app data folder before testing:
    ```powershell
-   explorer "$env:APPDATA\HomeLayer"
+   explorer "$env:APPDATA\CustomDesk"
    ```
 3. Keep the log available:
    ```powershell
-   Get-Content "$env:APPDATA\HomeLayer\logs\main.log" -Wait
+   Get-Content "$env:APPDATA\CustomDesk\logs\main.log" -Wait
    ```
 4. Record the machine and test assets for the performance notes:
    ```powershell
@@ -51,8 +51,8 @@ flow, accessibility, and the performance budget that the automated tests cannot 
 - [ ] Add a widget from the tray submenu and confirm it appears once.
 - [ ] Toggle Pause live wallpaper with a live wallpaper selected and confirm it pauses and
       resumes.
-- [ ] Hover the tray icon and confirm the tooltip shows the HomeLayer version.
-- [ ] Quit from the tray and confirm the tray icon and all HomeLayer processes exit.
+- [ ] Hover the tray icon and confirm the tooltip shows the CustomDesk version.
+- [ ] Quit from the tray and confirm the tray icon and all CustomDesk processes exit.
 
 ## General tab
 
@@ -65,7 +65,7 @@ flow, accessibility, and the performance budget that the automated tests cannot 
   Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
   ```
 - [ ] Turn it off and confirm the entry is gone.
-- [ ] Turn it on again, reboot Windows, and confirm HomeLayer starts hidden. Widgets and the
+- [ ] Turn it on again, reboot Windows, and confirm CustomDesk starts hidden. Widgets and the
       wallpaper return within 5 seconds of the desktop appearing. The Settings window must not
       open on a normal startup.
 - [ ] Turn it off after the reboot test.
@@ -74,10 +74,10 @@ flow, accessibility, and the performance budget that the automated tests cannot 
 
 - [ ] Record a different combination, for example **Ctrl+Alt+H**. Confirm Settings shows the
       new combination and it toggles edit mode.
-- [ ] Restart HomeLayer and confirm the new combination is still active.
+- [ ] Restart CustomDesk and confirm the new combination is still active.
 - [ ] Occupy the combination with another app (PowerToys Keyboard Manager, AutoHotkey, or
       another global-hotkey tool), then try to record and save it again. Settings shows a
-      conflict/failure message, keeps the previous working shortcut, and HomeLayer does not
+      conflict/failure message, keeps the previous working shortcut, and CustomDesk does not
       crash.
 - [ ] Record the default **Ctrl+Alt+E** again and confirm it works.
 
@@ -93,10 +93,10 @@ flow, accessibility, and the performance budget that the automated tests cannot 
 
 - [ ] **Reset layout** asks for confirmation. Cancel leaves the desktop unchanged; confirm
       restores the default layout.
-- [ ] **Open data folder** opens `%APPDATA%\HomeLayer`.
-- [ ] **Export diagnostics** opens a new folder under `%APPDATA%\HomeLayer\diagnostics`.
+- [ ] **Open data folder** opens `%APPDATA%\CustomDesk`.
+- [ ] **Export diagnostics** opens a new folder under `%APPDATA%\CustomDesk\diagnostics`.
 - [ ] The folder contains at most the three newest log files and `versions.txt`.
-- [ ] `versions.txt` lists HomeLayer, Windows, Electron, and Chromium versions.
+- [ ] `versions.txt` lists CustomDesk, Windows, Electron, and Chromium versions.
 - [ ] The folder does not contain `secrets.json`, `ai-settings.json`, widget storage, or the
       whole data folder.
 - [ ] The export produces an in-app toast, not a Windows notification.
@@ -139,49 +139,49 @@ flow, accessibility, and the performance budget that the automated tests cannot 
 
 - [ ] Start with `--safe`:
   ```powershell
-  Start-Process '.\dist\win-unpacked\HomeLayer.exe' -ArgumentList '--safe'
+  Start-Process '.\dist\win-unpacked\CustomDesk.exe' -ArgumentList '--safe'
   ```
 - [ ] No widgets or live wallpaper appear. Settings shows the safe-mode banner and a **Start
       normally** button.
-- [ ] Click **Start normally**. HomeLayer relaunches without `--safe`, widgets return, and the
+- [ ] Click **Start normally**. CustomDesk relaunches without `--safe`, widgets return, and the
       banner is gone.
 
 ### Automatic safe mode after failed startups
 
-- [ ] Close HomeLayer completely.
+- [ ] Close CustomDesk completely.
 - [ ] Run the forced crash three times. Each run must exit by itself:
   ```powershell
   $env:HL_FORCE_STARTUP_CRASH = '1'
   1..3 | ForEach-Object {
-    $p = Start-Process '.\dist\win-unpacked\HomeLayer.exe' -PassThru
+    $p = Start-Process '.\dist\win-unpacked\CustomDesk.exe' -PassThru
     Wait-Process -Id $p.Id
     Start-Sleep -Seconds 1
   }
   Remove-Item Env:\HL_FORCE_STARTUP_CRASH
   ```
-- [ ] Start HomeLayer normally. It enters safe mode, skips widgets/live wallpaper, and shows
+- [ ] Start CustomDesk normally. It enters safe mode, skips widgets/live wallpaper, and shows
       the repeated-crash notice with **Start normally**.
-- [ ] Confirm `%APPDATA%\HomeLayer\startup.json` contains the failed attempts before the safe
+- [ ] Confirm `%APPDATA%\CustomDesk\startup.json` contains the failed attempts before the safe
       launch. After 30 seconds of safe-mode uptime, confirm a clean start clears them.
 - [ ] Click **Start normally**, confirm widgets return, and confirm a normal launch is recorded
       as clean after 30 seconds.
 
 ## First-run onboarding
 
-- [ ] Close HomeLayer, back up the settings file, and remove it:
+- [ ] Close CustomDesk, back up the settings file, and remove it:
   ```powershell
-  Copy-Item "$env:APPDATA\HomeLayer\settings.json" "$env:APPDATA\HomeLayer\settings.backup.json"
-  Remove-Item "$env:APPDATA\HomeLayer\settings.json"
+  Copy-Item "$env:APPDATA\CustomDesk\settings.json" "$env:APPDATA\CustomDesk\settings.backup.json"
+  Remove-Item "$env:APPDATA\CustomDesk\settings.json"
   ```
-- [ ] Start HomeLayer. The three onboarding steps appear in Settings.
+- [ ] Start CustomDesk. The three onboarding steps appear in Settings.
 - [ ] Step 1 explains the app and the privacy model.
 - [ ] Step 2 preselects Clock, System, and Apps; they can be changed.
 - [ ] Step 3 accepts an optional AI key, and **Skip** completes onboarding without a key.
 - [ ] The chosen widgets appear once and are not duplicated.
-- [ ] Restart HomeLayer and confirm onboarding does not appear again.
+- [ ] Restart CustomDesk and confirm onboarding does not appear again.
 - [ ] Restore the backup:
   ```powershell
-  Move-Item "$env:APPDATA\HomeLayer\settings.backup.json" "$env:APPDATA\HomeLayer\settings.json" -Force
+  Move-Item "$env:APPDATA\CustomDesk\settings.backup.json" "$env:APPDATA\CustomDesk\settings.json" -Force
   ```
 
 ## Wallpaper, AI, and About tabs
@@ -221,18 +221,18 @@ Use the same configuration for every measurement:
   for the duration. A sleeping display pauses live wallpaper and invalidates the result.
 - Record the machine details from Setup, Windows scaling, the widget layout, and the wallpaper
   asset in the results notes.
-- Close HomeLayer, then move the old log aside so this run's samples cannot be mixed with an
+- Close CustomDesk, then move the old log aside so this run's samples cannot be mixed with an
   earlier run:
   ```powershell
-  Move-Item "$env:APPDATA\HomeLayer\logs\main.log" `
-    "$env:APPDATA\HomeLayer\logs\main.before-$(Get-Date -Format yyyyMMdd-HHmmss).log"
+  Move-Item "$env:APPDATA\CustomDesk\logs\main.log" `
+    "$env:APPDATA\CustomDesk\logs\main.before-$(Get-Date -Format yyyyMMdd-HHmmss).log"
   ```
-- Enable metrics and restart HomeLayer:
+- Enable metrics and restart CustomDesk:
   ```powershell
   $env:HL_DEBUG_METRICS = '1'
-  Start-Process '.\dist\win-unpacked\HomeLayer.exe'
+  Start-Process '.\dist\win-unpacked\CustomDesk.exe'
   ```
-  The variable must be present in the environment that starts HomeLayer. With it unset, the
+  The variable must be present in the environment that starts CustomDesk. With it unset, the
   log must contain no `metrics` lines.
 
 ### Parsing the samples
@@ -246,7 +246,7 @@ metrics processes=8 cpu=0.7% ram=392MB
 After a run, parse it with:
 
 ```powershell
-$log = "$env:APPDATA\HomeLayer\logs\main.log"
+$log = "$env:APPDATA\CustomDesk\logs\main.log"
 $samples = @(
   Get-Content $log | ForEach-Object {
     if ($_ -match 'metrics processes=(\d+) cpu=([\d.]+)% ram=(\d+)MB') {
@@ -274,9 +274,9 @@ $samples | Select-Object -First 12 | Format-Table
 
 ### Startup time
 
-1. Close HomeLayer. Start a 60 fps screen recording (Xbox Game Bar `Win+G`, or a phone in slow
+1. Close CustomDesk. Start a 60 fps screen recording (Xbox Game Bar `Win+G`, or a phone in slow
    motion).
-2. Launch `dist\win-unpacked\HomeLayer.exe`.
+2. Launch `dist\win-unpacked\CustomDesk.exe`.
 3. Stop recording when the five widgets and the App Grid are all visibly drawn and the
    wallpaper is present.
 4. In the recording, count frames from the first visible launch response to the frame where the
@@ -300,7 +300,7 @@ Run this separately for the static wallpaper and the live wallpaper. Do not run 
    ```
 3. Leave the machine idle for eight hours. Do not change the layout, wallpaper, power plan, or
    Windows scaling. Do not lock the screen if that pauses the live wallpaper; note if it does.
-4. At the end, confirm HomeLayer is still running and take the last sample as the final RAM:
+4. At the end, confirm CustomDesk is still running and take the last sample as the final RAM:
    ```powershell
    $final = $samples[-1].RamMB
    $growth = (($final - $baseline) / $baseline) * 100

@@ -30,7 +30,7 @@ async function makeStore(debounceMs = 20): Promise<{
   file: string
   directory: string
 }> {
-  const directory = await mkdtemp(join(tmpdir(), 'homelayer-store-'))
+  const directory = await mkdtemp(join(tmpdir(), 'Weendows-store-'))
   directories.push(directory)
   const file = join(directory, 'layout.json')
   const store = new JsonStore<TestData>({
@@ -157,7 +157,7 @@ describe('JsonStore', () => {
   })
 
   it('writes atomically through a temporary file', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'homelayer-atomic-'))
+    const directory = await mkdtemp(join(tmpdir(), 'Weendows-atomic-'))
     directories.push(directory)
     const file = join(directory, 'nested', 'data.json')
 

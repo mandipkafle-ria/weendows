@@ -141,7 +141,7 @@ describe('store app parsing', () => {
 
 describe('app icon extraction', () => {
   it('extracts the target icon and caches it by shortcut mtime', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'homelayer-icons-'))
+    const root = await mkdtemp(join(tmpdir(), 'Weendows-icons-'))
     try {
       const shortcut = join(root, 'Test.lnk')
       const target = join(root, 'app.exe')
@@ -174,7 +174,7 @@ describe('app icon extraction', () => {
   })
 
   it('removes cached icons when the target icon cannot be read', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'homelayer-icons-'))
+    const root = await mkdtemp(join(tmpdir(), 'Weendows-icons-'))
     try {
       const shortcut = join(root, 'Test.lnk')
       const target = join(root, 'app.exe')
@@ -215,7 +215,7 @@ describe('app icon extraction', () => {
   })
 
   it('does not advertise an icon for a shortcut without a target', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'homelayer-icons-'))
+    const root = await mkdtemp(join(tmpdir(), 'Weendows-icons-'))
     try {
       await writeFile(join(root, 'Empty.lnk'), '')
       const calls: string[] = []
@@ -239,7 +239,7 @@ describe('app icon extraction', () => {
   })
 
   it('resolves a packaged app icon variant from the manifest path', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'homelayer-uwp-'))
+    const root = await mkdtemp(join(tmpdir(), 'Weendows-uwp-'))
     try {
       const menu = join(root, 'menu')
       const assets = join(root, 'assets')
@@ -278,7 +278,7 @@ describe('app icon extraction', () => {
   })
 
   it('falls back to the shortcut icon location when the target has no icon', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'homelayer-fallback-'))
+    const root = await mkdtemp(join(tmpdir(), 'Weendows-fallback-'))
     try {
       const shortcut = join(root, 'Explorer.lnk')
       const target = join(root, 'missing.exe')
@@ -308,7 +308,7 @@ describe('app icon extraction', () => {
   })
 
   it('prefers a classic shortcut over a duplicate Start app', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'homelayer-duplicate-'))
+    const root = await mkdtemp(join(tmpdir(), 'Weendows-duplicate-'))
     try {
       const target = join(root, 'tool.exe')
       await writeFile(join(root, 'Office Tool.lnk'), '')
@@ -332,7 +332,7 @@ describe('app icon extraction', () => {
   })
 
   it('includes Steam library games and their library cache art', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'homelayer-steam-app-'))
+    const root = await mkdtemp(join(tmpdir(), 'Weendows-steam-app-'))
     try {
       const menu = join(root, 'menu')
       const steam = join(root, 'Steam')

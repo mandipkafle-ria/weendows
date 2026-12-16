@@ -9,7 +9,7 @@ sleep/resume checks that need a real desktop.
 1. Build and launch:
    ```
    npm run build:unpack
-   dist\win-unpacked\HomeLayer.exe
+   dist\win-unpacked\CustomDesk.exe
    ```
 2. Open **Settings > Wallpaper**.
 3. Prepare two images with different aspect ratios, one short MP4/WebM, and one folder
@@ -24,7 +24,7 @@ sleep/resume checks that need a real desktop.
 ## Library and thumbnails
 
 - [ ] **Add images/videos** copies both images and the video into
-      `%APPDATA%\HomeLayer\wallpapers\<id>\`.
+      `%APPDATA%\CustomDesk\wallpapers\<id>\`.
 - [ ] The two images show real thumbnails.
 - [ ] The video shows a poster frame, not a broken image.
 - [ ] **Add HTML folder** adds a card with a generic **HTML** tile.

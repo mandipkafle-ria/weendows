@@ -20,7 +20,7 @@ vi.mock('../../src/main/services/logger', () => ({
 const directories: string[] = []
 
 async function makeFile(): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), 'homelayer-startup-'))
+  const directory = await mkdtemp(join(tmpdir(), 'Weendows-startup-'))
   directories.push(directory)
   return join(directory, 'startup.json')
 }

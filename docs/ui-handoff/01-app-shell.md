@@ -17,7 +17,7 @@ hero, not the chrome.
 ```
 ┌──────────────────────────── 880 × 620 window ─────────────────────────────┐
 │ ┌─ sidebar 208 ──────────┐ ┌─ workspace ────────────────────────────────┐ │
-│ │ ●●●●  HomeLayer        │ │ DESKTOP                        ● Running  │ │
+│ │ ●●●●  CustomDesk        │ │ DESKTOP                        ● Running  │ │
 │ │       Desktop settings │ │ General                          v1.4.2   │ │
 │ │                        │ │ Startup, appearance and maintenance…       │ │
 │ │ DESKTOP                │ │ ────────────────────────────────────────── │ │
@@ -67,15 +67,15 @@ Nav groups and section titles come from `app.nav.*` and `app.tabs.*`:
 | ai | AI | AI | Describe a widget and preview it before anything is saved. |
 | about | About | About | Version, licenses and recovery tools. |
 
-Brand: **HomeLayer**, subtitle **Desktop settings**. Footer:
+Brand: **CustomDesk**, subtitle **Desktop settings**. Footer:
 `Version {version}` and `{platform} / {arch}`. Header status pill: **Running** or
 **Safe mode**; version repeated as `v{version}`.
 
 Safe mode copy:
 - Title **Safe mode is on**
-- Reason (crashes): *Widgets and live wallpapers were skipped because HomeLayer failed
+- Reason (crashes): *Widgets and live wallpapers were skipped because CustomDesk failed
   to start {count} times in two minutes.*
-- Reason (flag): *Widgets and live wallpapers were skipped because HomeLayer was
+- Reason (flag): *Widgets and live wallpapers were skipped because CustomDesk was
   started with --safe.*
 - CTA **Start normally** → **Restarting...**
 

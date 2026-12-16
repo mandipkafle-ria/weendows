@@ -21,7 +21,7 @@ Wallpaper
 Set a still, video or interactive HTML backdrop.                ● Running  v1.4.2
 ──────────────────────────────────────────────────────────────────────────────
 ┌─ Wallpaper library                                   2 saved ─────────────┐
-│ Imported wallpapers are copied into the HomeLayer data folder…            │
+│ Imported wallpapers are copied into the CustomDesk data folder…            │
 │ [Add images/videos] [Add HTML folder] [Restore Windows wallpaper]         │
 │ (status / error message here)                                             │
 │                                                                            │
@@ -70,7 +70,7 @@ selected item is only indicated by a border on the card.
 
 ## 4. Copy inventory
 
-- **Wallpaper library** · **Imported wallpapers are copied into the HomeLayer data
+- **Wallpaper library** · **Imported wallpapers are copied into the CustomDesk data
   folder. Originals are never moved or changed. Video and HTML wallpapers play as live
   wallpapers behind desktop icons.**
 - `{count} saved`

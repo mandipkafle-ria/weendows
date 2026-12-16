@@ -1,6 +1,6 @@
-# HomeLayer — UI Handoff Pack
+# CustomDesk — UI Handoff Pack
 
-> **Purpose:** Explain the current UI of HomeLayer, section by section, so an external
+> **Purpose:** Explain the current UI of CustomDesk, section by section, so an external
 > UI/UX design AI can propose a better version **without breaking the app**.
 >
 > **Status:** Describes the app as it exists today (post Phase 7B redesign).
@@ -42,7 +42,7 @@ Throughout, `src/` means `homelayer/src/`.
 
 ## 2. Product in one paragraph
 
-HomeLayer is a Windows desktop customization app built with Electron. It puts live
+CustomDesk is a Windows desktop customization app built with Electron. It puts live
 widgets (clock, calendar, system, battery, notes, weather, app launcher) on top of the
 Windows desktop and can replace the wallpaper with an image, video, or interactive
 HTML scene. A settings window controls startup, appearance, cursors, widgets,
@@ -302,7 +302,7 @@ When the design AI returns code:
 
 ### Recommended prompt prefix
 
-> You are redesigning one section of HomeLayer, a compact Windows desktop utility
+> You are redesigning one section of CustomDesk, a compact Windows desktop utility
 > (Electron + React 19 + TypeScript + plain CSS). Read the attached README for the
 > design tokens, constraints, and integration rules. Then read the section file.
 > Redesign only that section. Keep all data flow, IPC calls, i18n keys, ARIA, and

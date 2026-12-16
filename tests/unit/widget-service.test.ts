@@ -34,7 +34,7 @@ async function makeService(): Promise<{
   widgetsDir: string
   builtinsDir: string
 }> {
-  const root = await mkdtemp(join(tmpdir(), 'homelayer-widget-service-'))
+  const root = await mkdtemp(join(tmpdir(), 'Weendows-widget-service-'))
   roots.push(root)
   const widgetsDir = join(root, 'widgets')
   const layout = new JsonStore<LayoutFile>({

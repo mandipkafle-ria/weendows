@@ -9,7 +9,7 @@ in `src/shared/types.ts`
 
 ## 1. Purpose
 
-Show what HomeLayer discovered in the Windows Start menu, let users place an app into
+Show what CustomDesk discovered in the Windows Start menu, let users place an app into
 a desktop Apps grid (app-grid widget), and create/manage bundles (folders of apps
 inside a grid). It is the bridge between the OS app list and the desktop launcher.
 
@@ -20,7 +20,7 @@ Apps and bundles
 Review discovered apps and the bundles made from them.          ● Running  v1.4.2
 ──────────────────────────────────────────────────────────────────────────────
 ┌─ Apps and bundles ─────────────────────────────────────────────────────────┐
-│ See what HomeLayer found in your Start menu…                               │
+│ See what CustomDesk found in your Start menu…                               │
 │      [+ Add Apps widget to desktop] [+ Create bundle] [Rescan Start menu]  │
 │ [42 apps] [3 hidden] [2 bundles] [Last scan: Oct 26, 2026, 09:14]          │
 └────────────────────────────────────────────────────────────────────────────┘
@@ -89,7 +89,7 @@ rendered.
 
 ## 4. Copy inventory
 
-- **Apps and bundles** · **See what HomeLayer found in your Start menu and how your app
+- **Apps and bundles** · **See what CustomDesk found in your Start menu and how your app
   grids are organised.**
 - **Rescan Start menu** · **Scanning the Start menu...** · **Last scan: {date}** ·
   **Not scanned yet**

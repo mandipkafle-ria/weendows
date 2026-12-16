@@ -30,7 +30,7 @@ vi.mock('../../src/main/services/logger', () => ({
 const directories: string[] = []
 
 async function makeLogs(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'homelayer-diagnostics-'))
+  const root = await mkdtemp(join(tmpdir(), 'Weendows-diagnostics-'))
   directories.push(root)
   state.userData = root
   const logs = join(root, 'logs')
@@ -70,14 +70,14 @@ describe('exportDiagnostics', () => {
     expect(result.files).toHaveLength(4)
 
     const versions = await readFile(join(result.folder, 'versions.txt'), 'utf8')
-    expect(versions).toContain('HomeLayer: 1.2.3')
+    expect(versions).toContain('Weendows: 1.2.3')
     expect(versions).toContain('Electron:')
     expect(versions).toContain('Chromium:')
     expect(state.openPath).toHaveBeenCalledWith(result.folder)
   })
 
   it('still exports versions when the logs folder is missing', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'homelayer-diagnostics-empty-'))
+    const root = await mkdtemp(join(tmpdir(), 'Weendows-diagnostics-empty-'))
     directories.push(root)
     state.userData = root
 

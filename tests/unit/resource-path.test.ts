@@ -15,9 +15,7 @@ describe('resourcePathFor', () => {
         'clock',
         'index.html'
       )
-    ).toBe(
-      join('C:\\Program Files\\Weendows\\resources', 'builtin-widgets', 'clock', 'index.html')
-    )
+    ).toBe(join('C:\\Program Files\\Weendows\\resources', 'builtin-widgets', 'clock', 'index.html'))
   })
 
   it('reads from the repository resources folder in development', () => {

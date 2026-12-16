@@ -157,7 +157,13 @@ describe('desktop map bounds', () => {
   const limits = { width: 160, height: 100 }
 
   it('snaps a dragged rectangle to the grid and keeps its size', () => {
-    const rect = boundsFromRequest(primary, { x: 101, y: 53, width: 241, height: 141 }, limits, 48, 8)
+    const rect = boundsFromRequest(
+      primary,
+      { x: 101, y: 53, width: 241, height: 141 },
+      limits,
+      48,
+      8
+    )
     expect(rect).toEqual({ x: 2024, y: 56, width: 240, height: 144 })
   })
 

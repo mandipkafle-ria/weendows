@@ -234,7 +234,7 @@ describe('widget storage guards', () => {
   let widgetsDir: string
 
   beforeEach(async () => {
-    widgetsDir = await mkdtemp(join(tmpdir(), 'homelayer-storage-'))
+    widgetsDir = await mkdtemp(join(tmpdir(), 'Weendows-storage-'))
   })
 
   afterEach(async () => {

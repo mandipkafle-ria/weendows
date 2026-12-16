@@ -8,7 +8,7 @@ import { SystemCursorService, type SystemCursorBackend } from '../../src/main/na
 const tempDirs: string[] = []
 
 async function makeCursorDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'homelayer-cursors-'))
+  const dir = await mkdtemp(join(tmpdir(), 'Weendows-cursors-'))
   tempDirs.push(dir)
   await writeFile(join(dir, 'pixel.cur'), 'pixel')
   return dir

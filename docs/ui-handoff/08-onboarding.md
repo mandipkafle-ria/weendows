@@ -16,13 +16,13 @@ and optionally stores a Google Gemini API key.
 ```
 ┌──────────────────────── full settings window (centered) ────────────────────┐
 │  ┌─ onboarding shell (max 720, min-height 500) ───────────────────────────┐  │
-│  │  ••••  HomeLayer                                   Step 1 of 3         │  │
+│  │  ••••  CustomDesk                                   Step 1 of 3         │  │
 │  │        Welcome                                                          │  │
 │  │  ▬▬▬▬▬▬▬▬▬▬ ▬▬▬▬▬▬▬▬▬▬ ▬▬▬▬▬▬▬▬▬▬                                   │  │
 │  │                                                                         │  │
 │  │  WELCOME                                                                │  │
 │  │  Make Windows feel like yours                                           │  │
-│  │  HomeLayer keeps widgets and wallpapers behind your windows…            │  │
+│  │  CustomDesk keeps widgets and wallpapers behind your windows…            │  │
 │  │                                                                         │  │
 │  │  ┌─ Privacy at a glance ─────────────────────────────────────────────┐  │  │
 │  │  │ Widgets run offline unless you approve a permission…              │  │  │
@@ -42,7 +42,7 @@ always has **Skip setup** on the left, then Back (from step 2) and Next/Finish.
 | Element | Details |
 |---|---|
 | Backdrop | Centered card over the window background; no overlay image or illustration |
-| Brand | Four-dot mark (**not** the sidebar brand mark) + HomeLayer + **Welcome** |
+| Brand | Four-dot mark (**not** the sidebar brand mark) + CustomDesk + **Welcome** |
 | Step counter | `Step {current} of {total}` (total hardcoded 3) |
 | Progress | Three 3 px bars, aria-hidden |
 | Step 1 | Eyebrow **Welcome**, h2, body, privacy card |
@@ -56,8 +56,8 @@ Starter definitions are `clock`, `system`, `app-grid`; each is hidden if not pre
 
 ## 4. Copy inventory
 
-- Brand: **HomeLayer** · **Welcome** · `Step {current} of {total}`
-- Step 1: eyebrow **Welcome** · **Make Windows feel like yours** · **HomeLayer keeps
+- Brand: **CustomDesk** · **Welcome** · `Step {current} of {total}`
+- Step 1: eyebrow **Welcome** · **Make Windows feel like yours** · **CustomDesk keeps
   widgets and wallpapers behind your windows. This short setup takes less than a
   minute, and you can change everything later.**
 - Privacy: **Privacy at a glance** · **Widgets run offline unless you approve a

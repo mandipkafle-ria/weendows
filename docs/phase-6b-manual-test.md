@@ -9,7 +9,7 @@ needs a real Windows session.
 1. Build and launch:
    ```
    npm run build:unpack
-   dist\win-unpacked\HomeLayer.exe
+   dist\win-unpacked\CustomDesk.exe
    ```
 2. Open **Settings > Wallpaper**.
 3. Prepare:
@@ -24,7 +24,7 @@ needs a real Windows session.
    ```
 5. Keep the app log open:
    ```
-   %APPDATA%\HomeLayer\logs\main.log
+   %APPDATA%\CustomDesk\logs\main.log
    ```
    Confirm it contains `Wallpaper strategy: ...` and `Live wallpaper attached` with the
    expected display and strategy.
@@ -66,9 +66,9 @@ needs a real Windows session.
 - [ ] Unplug a monitor (or disable it in Display settings) and confirm the remaining displays
       still show the wallpaper correctly.
 - [ ] Reconnect the monitor and confirm a window is rebuilt at the correct position and scale.
-- [ ] Start a live wallpaper, then end `HomeLayer.exe` from Task Manager. The desktop must show
+- [ ] Start a live wallpaper, then end `CustomDesk.exe` from Task Manager. The desktop must show
       the static fallback, not black.
-- [ ] Restart HomeLayer and confirm the saved live wallpaper is restored.
+- [ ] Restart CustomDesk and confirm the saved live wallpaper is restored.
 - [ ] Remove the current live wallpaper; confirm the live window closes and the static
       wallpaper is restored.
 - [ ] Click **Restore Windows wallpaper**; confirm live mode stops and the first-run wallpaper,
